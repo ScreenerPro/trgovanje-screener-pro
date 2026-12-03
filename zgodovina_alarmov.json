@@ -1,0 +1,130 @@
+[
+  {
+    "Čas": "03.12.2026 06:46:27",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "RTUSDT",
+    "Cena ($)": 0.0007554,
+    "Premik %": 7.83,
+    "RVOL 1H": 1.66
+  },
+  {
+    "Čas": "03.12.2026 06:46:27",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "KORUSDT",
+    "Cena ($)": 5.86e-05,
+    "Premik %": 7.22,
+    "RVOL 1H": 1.69
+  },
+  {
+    "Čas": "02.12.2026 20:17:45",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "MSTUUSDT",
+    "Cena ($)": 10.36,
+    "Premik %": 3.39,
+    "RVOL 1H": 2.85
+  },
+  {
+    "Čas": "02.12.2026 20:17:45",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "CYPHUSDT",
+    "Cena ($)": 1.799,
+    "Premik %": 1.18,
+    "RVOL 1H": 1.66
+  },
+  {
+    "Čas": "02.12.2026 20:17:45",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "ALLOUSDT",
+    "Cena ($)": 0.11745,
+    "Premik %": 1.2,
+    "RVOL 1H": 2.95
+  },
+  {
+    "Čas": "02.12.2026 20:17:45",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "MARSCOINUSDT",
+    "Cena ($)": 0.04808,
+    "Premik %": 5.88,
+    "RVOL 1H": 16.57
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "TAGUSDT",
+    "Cena ($)": 0.0005955,
+    "Premik %": 1.73,
+    "RVOL 1H": 2.53
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "PNUTUSDT",
+    "Cena ($)": 0.02885,
+    "Premik %": 4.56,
+    "RVOL 1H": 3.65
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "ORDIUSDT",
+    "Cena ($)": 2.645,
+    "Premik %": 1.02,
+    "RVOL 1H": 2.03
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "NEIROUSDT",
+    "Cena ($)": 5.033e-05,
+    "Premik %": 2.81,
+    "RVOL 1H": 6.44
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "NEIROCTOUSDT",
+    "Cena ($)": 5.038e-05,
+    "Premik %": 2.83,
+    "RVOL 1H": 2.23
+  },
+  {
+    "Čas": "02.12.2026 12:11:28",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "MEMEUSDT",
+    "Cena ($)": 0.000618,
+    "Premik %": 31.25,
+    "RVOL 1H": 1288.92
+  },
+  {
+    "Čas": "02.12.2026 11:55:40",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "ANIMEUSDT",
+    "Cena ($)": 0.002275,
+    "Premik %": 1.47,
+    "RVOL 1H": 1.62
+  },
+  {
+    "Čas": "02.12.2026 11:55:40",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "BLESSUSDT",
+    "Cena ($)": 0.017783,
+    "Premik %": 5.68,
+    "RVOL 1H": 15.95
+  },
+  {
+    "Čas": "01.12.2026 22:48:16",
+    "Alarm": "Squeeze Preboj 1H",
+    "Kovanec": "ATUSDT",
+    "Cena ($)": 0.0545,
+    "Premik %": 3.4,
+    "RVOL 1H": 1.24
+  },
+  {
+    "Čas": "01.12.2026 22:48:16",
+    "Alarm": "Pump +5% & RVOL",
+    "Kovanec": "GTLBUSDT",
+    "Cena ($)": 59.62,
+    "Premik %": 26.9,
+    "RVOL 1H": 3.16
+  }
+]

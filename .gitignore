@@ -1,0 +1,7 @@
+alarmi_nastavitve.json
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+*.pkl
+*.cache
+.env
