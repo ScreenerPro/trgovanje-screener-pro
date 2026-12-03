@@ -1,11 +1,20 @@
 [
   {
-    "ime": "TEST OBVESTILO OBLAK",
+    "ime": "Pump +5% & RVOL",
     "aktiven": true,
-    "min_cena_pct": 0.1,
-    "min_rvol": 0.1,
+    "min_cena_pct": 5.0,
+    "min_rvol": 1.5,
     "samo_preboj": false,
+    "stoch_k_nad_d": true,
+    "rsi_nad_ma": true
+  },
+  {
+    "ime": "Squeeze Preboj 1H",
+    "aktiven": true,
+    "min_cena_pct": 1.0,
+    "min_rvol": 1.2,
+    "samo_preboj": true,
     "stoch_k_nad_d": false,
-    "rsi_nad_ma": false
+    "rsi_nad_ma": true
   }
 ]
