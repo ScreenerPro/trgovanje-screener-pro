@@ -428,7 +428,9 @@ async def prenesi_vse_pro(status_cb=None, nacin_trga="FUTURES"):
         vsi_sim = sorted(set(bf_pari.keys()) | set(mf_pari.keys()) | set(ms_pari.keys()))
         kovanci = {}
         for sim in vsi_sim:
-            cena = cene_mf.get(sim) or cene_ms.get(sim) or cene_b.get(sim) or 0
+            if sim.endswith("STOCKUSDT"):
+                continue
+        cena = cene_mf.get(sim) or cene_ms.get(sim) or cene_b.get(sim) or 0
             if cena <= 0:
                 continue
             na_b, na_mf, na_ms = sim in bf_pari, sim in mf_pari, sim in ms_pari
