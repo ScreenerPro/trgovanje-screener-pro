@@ -1,0 +1,11 @@
+[
+  {
+    "ime": "TEST OBVESTILO OBLAK",
+    "aktiven": true,
+    "min_cena_pct": 0.1,
+    "min_rvol": 0.1,
+    "samo_preboj": false,
+    "stoch_k_nad_d": false,
+    "rsi_nad_ma": false
+  }
+]
