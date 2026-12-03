@@ -430,9 +430,10 @@ async def prenesi_vse_pro(status_cb=None, nacin_trga="FUTURES"):
         for sim in vsi_sim:
             if sim.endswith("STOCKUSDT"):
                 continue
-        cena = cene_mf.get(sim) or cene_ms.get(sim) or cene_b.get(sim) or 0
+            cena = cene_mf.get(sim) or cene_ms.get(sim) or cene_b.get(sim) or 0
             if cena <= 0:
                 continue
+          
             na_b, na_mf, na_ms = sim in bf_pari, sim in mf_pari, sim in ms_pari
             b_oi, m_oi = oi_b.get(sim, 0) * cena, oi_m.get(sim, 0) * cena
             b_fv, m_fv = vol_fb.get(sim, 0), vol_fm.get(sim, 0)
