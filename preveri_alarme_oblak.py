@@ -1,6 +1,7 @@
 import json
 import os
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import ccxt
@@ -10,6 +11,7 @@ import pandas as pd
 DATOTEKA_ZGODOVINA = "zgodovina_alarmov.json"
 DATOTEKA_ALARMI = "alarmi_seznam.json"
 DATOTEKA_POROCILO_STANJE = "zadnje_jutranje_porocilo.txt"
+DATOTEKA_POSNETEK = "trzni_posnetek.json"
 TV_LAYOUT_ID = "vdOKtUbh"
 
 
@@ -23,9 +25,12 @@ def nalozi_json(pot, privzeto):
     return privzeto
 
 
-def shrani_json(pot, vsebina):
+def shrani_json(pot, vsebina, kompakten=False):
     with open(pot, "w", encoding="utf-8") as f:
-        json.dump(vsebina, f, ensure_ascii=False, indent=2)
+        if kompakten:
+            json.dump(vsebina, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(vsebina, f, ensure_ascii=False, indent=2)
 
 
 def je_delnica_ali_index(sim):
@@ -33,14 +38,14 @@ def je_delnica_ali_index(sim):
     return s.endswith("STOCK") or s in {"SPX", "NDX", "US30", "US500", "NAS100", "XAU", "XAG", "GOLD", "SILVER"}
 
 
-def izracunaj_indikatorje_1h(ohlcv):
+def izracunaj_indikatorje_tf(ohlcv):
     if not ohlcv or len(ohlcv) < 60:
         return None
     c = pd.Series([float(r[4]) for r in ohlcv])
     v = pd.Series([float(r[5]) for r in ohlcv])
     cena = float(c.iloc[-1])
-    cena_1h_nazaj = float(c.iloc[-2])
-    sprememba_1h = ((cena - cena_1h_nazaj) / cena_1h_nazaj) * 100.0 if cena_1h_nazaj > 0 else 0.0
+    cena_prej = float(c.iloc[-2])
+    sprememba_pct = ((cena - cena_prej) / cena_prej) * 100.0 if cena_prej > 0 else 0.0
 
     pol, cel, kor = 10, 21, 4
     u_pol, u_cel, u_kor = np.arange(1, pol + 1), np.arange(1, cel + 1), np.arange(1, kor + 1)
@@ -74,11 +79,17 @@ def izracunaj_indikatorje_1h(ohlcv):
 
     return {
         "cena": cena,
-        "cena_1h_pct": round(sprememba_1h, 2),
+        "chg_pct": round(sprememba_pct, 2),
         "rvol": round(rvol, 2),
-        "preboj": preboj,
-        "stoch_k_nad_d": sk > sd,
-        "rsi_nad_ma": rsi > rsi_ma
+        "sq_pct": round(sq, 2),
+        "preboj": bool(preboj),
+        "trend_gor": bool(h21 > e50 and cena > h21),
+        "rsi": round(rsi, 1),
+        "rsi_ma": round(rsi_ma, 1),
+        "stoch_k": round(sk, 1),
+        "stoch_d": round(sd, 1),
+        "stoch_k_nad_d": bool(sk > sd),
+        "rsi_nad_ma": bool(rsi > rsi_ma)
     }
 
 
@@ -157,6 +168,28 @@ def sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo
         print("Jutranje dnevno porocilo uspesno poslano na Gmail!")
 
 
+def obdelaj_par(par, ticker_info):
+    try:
+        ex_lok = ccxt.mexc({"options": {"defaultType": "swap"}})
+        ohlcv_1h = ex_lok.fetch_ohlcv(par, timeframe="1h", limit=70)
+        ind_1h = izracunaj_indikatorje_tf(ohlcv_1h)
+        if not ind_1h:
+            return None
+        ohlcv_4h = ex_lok.fetch_ohlcv(par, timeframe="4h", limit=70)
+        ind_4h = izracunaj_indikatorje_tf(ohlcv_4h)
+        kovanec = par.replace("/USDT:USDT", "USDT")
+        return {
+            "kovanec": kovanec,
+            "cena": ind_1h["cena"],
+            "vol_24h": round(float(ticker_info.get("quoteVolume") or 0), 0),
+            "chg_24h": round(float(ticker_info.get("percentage") or 0), 2),
+            "1h": ind_1h,
+            "4h": ind_4h
+        }
+    except Exception:
+        return None
+
+
 def main():
     webhook_url = os.environ.get("GMAIL_WEBHOOK_URL", "").strip()
     gmail_to = os.environ.get("GMAIL_TO", "").strip()
@@ -168,6 +201,27 @@ def main():
 
     sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo_dt)
 
+    kandidati = []
+    for sim, t in tickers.items():
+        if sim.endswith("/USDT:USDT") and not je_delnica_ali_index(sim):
+            vol = float(t.get("quoteVolume") or 0)
+            if vol >= 2_000_000:
+                kandidati.append((sim, vol, t))
+    kandidati.sort(key=lambda x: x[1], reverse=True)
+    top_kandidati = kandidati[:150]
+
+    posnetek_seznam = []
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        bodoci = {pool.submit(obdelaj_par, sim, t): sim for sim, _, t in top_kandidati}
+        for b in as_completed(bodoci):
+            rez = b.result()
+            if rez:
+                posnetek_seznam.append(rez)
+
+    posnetek_seznam.sort(key=lambda x: x["vol_24h"], reverse=True)
+    shrani_json(DATOTEKA_POSNETEK, {"cas": zdaj_slo, "stevilo": len(posnetek_seznam), "podatki": posnetek_seznam}, kompakten=True)
+    print(f"Shranjen oblacni posnetek za {len(posnetek_seznam)} kriptovalut.")
+
     alarmi = nalozi_json(DATOTEKA_ALARMI, [
         {"ime": "Pump +5% & RVOL", "aktiven": True, "min_cena_pct": 5.0, "min_rvol": 1.5, "samo_preboj": False, "stoch_k_nad_d": True, "rsi_nad_ma": True},
         {"ime": "Squeeze Preboj 1H", "aktiven": True, "min_cena_pct": 1.0, "min_rvol": 1.2, "samo_preboj": True, "stoch_k_nad_d": False, "rsi_nad_ma": True}
@@ -177,59 +231,44 @@ def main():
         print("Ni aktivnih alarmov.")
         return
 
-    kandidati = []
-    for sim, t in tickers.items():
-        if sim.endswith("/USDT:USDT") and not je_delnica_ali_index(sim):
-            vol = float(t.get("quoteVolume") or 0)
-            if vol >= 3_000_000:
-                kandidati.append((sim, vol))
-    kandidati.sort(key=lambda x: x[1], reverse=True)
-    top_pari = [x[0] for x in kandidati[:80]]
-
     zgodovina = nalozi_json(DATOTEKA_ZGODOVINA, [])
     zadetki = []
 
-    for par in top_pari:
-        try:
-            ohlcv = ex.fetch_ohlcv(par, timeframe="1h", limit=70)
-            ind = izracunaj_indikatorje_1h(ohlcv)
-            if not ind:
+    for item in posnetek_seznam[:80]:
+        kovanec = item["kovanec"]
+        ind = item["1h"]
+        for al in aktivni_alarmi:
+            if ind["chg_pct"] < float(al.get("min_cena_pct", 0)):
                 continue
-            kovanec = par.replace("/USDT:USDT", "USDT")
-            for al in aktivni_alarmi:
-                if ind["cena_1h_pct"] < float(al.get("min_cena_pct", 0)):
-                    continue
-                if ind["rvol"] < float(al.get("min_rvol", 0)):
-                    continue
-                if al.get("samo_preboj") and not ind["preboj"]:
-                    continue
-                if al.get("stoch_k_nad_d") and not ind["stoch_k_nad_d"]:
-                    continue
-                if al.get("rsi_nad_ma") and not ind["rsi_nad_ma"]:
-                    continue
+            if ind["rvol"] < float(al.get("min_rvol", 0)):
+                continue
+            if al.get("samo_preboj") and not ind["preboj"]:
+                continue
+            if al.get("stoch_k_nad_d") and not ind["stoch_k_nad_d"]:
+                continue
+            if al.get("rsi_nad_ma") and not ind["rsi_nad_ma"]:
+                continue
 
-                nedavno = any(
-                    (z.get("Kovanec") == kovanec or z.get("kovanec") == kovanec)
-                    and (z.get("Alarm") == al.get("ime") or z.get("alarm") == al.get("ime"))
-                    for z in zgodovina[:40]
-                )
-                if nedavno:
-                    continue
+            nedavno = any(
+                (z.get("Kovanec") == kovanec or z.get("kovanec") == kovanec)
+                and (z.get("Alarm") == al.get("ime") or z.get("alarm") == al.get("ime"))
+                for z in zgodovina[:40]
+            )
+            if nedavno:
+                continue
 
-                tv_url = f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{kovanec}.P"
-                mexc_url = f"https://mexc.com{kovanec.replace('USDT', '_USDT')}"
-                zapis = {
-                    "Čas": zdaj_slo,
-                    "Alarm": f"{al.get('ime')} (Oblak)",
-                    "Kovanec": kovanec,
-                    "Cena ($)": ind["cena"],
-                    "Premik %": ind["cena_1h_pct"],
-                    "RVOL 1H": ind["rvol"]
-                }
-                zgodovina.insert(0, zapis)
-                zadetki.append((zapis, tv_url, mexc_url))
-        except Exception:
-            continue
+            tv_url = f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{kovanec}.P"
+            mexc_url = f"https://mexc.com{kovanec.replace('USDT', '_USDT')}"
+            zapis = {
+                "Čas": zdaj_slo,
+                "Alarm": f"{al.get('ime')} (Oblak)",
+                "Kovanec": kovanec,
+                "Cena ($)": ind["cena"],
+                "Premik %": ind["chg_pct"],
+                "RVOL 1H": ind["rvol"]
+            }
+            zgodovina.insert(0, zapis)
+            zadetki.append((zapis, tv_url, mexc_url))
 
     if zadetki:
         shrani_json(DATOTEKA_ZGODOVINA, zgodovina[:300])
