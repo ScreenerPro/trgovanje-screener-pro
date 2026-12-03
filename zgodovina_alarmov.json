@@ -1,5 +1,21 @@
 [
   {
+    "Čas": "03.12.2026 11:50:30",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "SNDKSTOCKUSDT",
+    "Cena ($)": 92.78,
+    "Premik %": 2.54,
+    "RVOL 1H": 1.9
+  },
+  {
+    "Čas": "03.12.2026 11:50:30",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "MUSTOCKUSDT",
+    "Cena ($)": 744.15,
+    "Premik %": 2.7,
+    "RVOL 1H": 2.89
+  },
+  {
     "Čas": "03.12.2026 11:39:23",
     "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
     "Kovanec": "APTUSDT",
