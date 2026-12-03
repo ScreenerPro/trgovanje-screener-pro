@@ -1,10 +1,10 @@
 import json
 import os
-from datetime import datetime
+import urllib.request
+from datetime import datetime, timedelta
 import ccxt
 import numpy as np
 import pandas as pd
-import requests
 
 DATOTEKA_ZGODOVINA = "zgodovina_alarmov.json"
 DATOTEKA_ALARMI = "alarmi_seznam.json"
@@ -35,7 +35,6 @@ def izracunaj_indikatorje_1h(ohlcv):
     cena_1h_nazaj = float(c.iloc[-2])
     sprememba_1h = ((cena - cena_1h_nazaj) / cena_1h_nazaj) * 100.0 if cena_1h_nazaj > 0 else 0.0
 
-    # HMA 21, EMA 21, EMA 50
     pol, cel, kor = 10, 21, 4
     u_pol, u_cel, u_kor = np.arange(1, pol + 1), np.arange(1, cel + 1), np.arange(1, kor + 1)
     w_pol = c.rolling(pol).apply(lambda x: np.dot(x, u_pol) / u_pol.sum(), raw=True)
@@ -49,11 +48,9 @@ def izracunaj_indikatorje_1h(ohlcv):
     sq = ((max(snop) - min(snop)) / min(snop)) * 100.0 if min(snop) > 0 else 99.0
     preboj = (sq <= 2.5) and (h21 > e50) and (h21 > h21_p) and (cena > h21)
 
-    # RVOL 1H
     avg_v = float(v.iloc[-21:-1].mean())
     rvol = float(v.iloc[-1]) / avg_v if avg_v > 0 else 0.0
 
-    # RSI & Stoch RSI
     delta = c.diff()
     gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
@@ -80,14 +77,15 @@ def izracunaj_indikatorje_1h(ohlcv):
 
 def poslji_gmail_webhook(webhook_url, prejemnik, zadeva, sporocilo):
     if not webhook_url or not prejemnik:
+        print("Manjka GMAIL_WEBHOOK_URL ali GMAIL_TO v GitHub Secrets!")
         return False
     try:
-        r = requests.post(
-            webhook_url,
-            json={"to": prejemnik, "subject": zadeva, "body": sporocilo},
-            timeout=15
-        )
-        return r.status_code in (200, 201, 302)
+        podatki = json.dumps({"to": prejemnik.strip(), "subject": zadeva, "body": sporocilo}).encode("utf-8")
+        req = urllib.request.Request(webhook_url.strip(), data=podatki, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            odgovor = resp.read().decode("utf-8", errors="ignore")
+            print(f"Gmail WebApp status: {resp.status} | Odgovor: {odgovor[:150]}")
+            return resp.status == 200
     except Exception as e:
         print("Napaka Gmail webhook:", e)
         return False
@@ -107,7 +105,6 @@ def main():
 
     ex = ccxt.mexc({"options": {"defaultType": "swap"}})
     tickers = ex.fetch_tickers()
-    # Izberemo top 80 najbolj likvidnih MEXC Futures parov
     kandidati = []
     for sim, t in tickers.items():
         if sim.endswith("/USDT:USDT"):
@@ -118,7 +115,8 @@ def main():
     top_pari = [x[0] for x in kandidati[:80]]
 
     zgodovina = nalozi_json(DATOTEKA_ZGODOVINA, [])
-    zdaj_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    # Slovenski čas (CET = UTC+1)
+    zdaj_slo = (datetime.utcnow() + timedelta(hours=1)).strftime("%d.%m.%Y %H:%M:%S")
     zadetki = []
 
     for par in top_pari:
@@ -140,10 +138,10 @@ def main():
                 if al.get("rsi_nad_ma") and not ind["rsi_nad_ma"]:
                     continue
 
-                # Prepreči podvajanje istega alarma za isti kovanec v zadnjih 2 urah
                 nedavno = any(
-                    z.get("kovanec") == kovanec and z.get("alarm") == al.get("ime")
-                    for z in zgodovina[-40:]
+                    (z.get("Kovanec") == kovanec or z.get("kovanec") == kovanec)
+                    and (z.get("Alarm") == al.get("ime") or z.get("alarm") == al.get("ime"))
+                    for z in zgodovina[:40]
                 )
                 if nedavno:
                     continue
@@ -151,32 +149,31 @@ def main():
                 tv_url = f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{kovanec}.P"
                 mexc_url = f"https://mexc.com{kovanec.replace('USDT', '_USDT')}"
                 zapis = {
-                    "cas": zdaj_str,
-                    "kovanec": kovanec,
-                    "alarm": al.get("ime"),
-                    "cena": ind["cena"],
-                    "cena_1h_pct": ind["cena_1h_pct"],
-                    "rvol": ind["rvol"],
-                    "vir": "Oblak 24/7"
+                    "Čas": zdaj_slo,
+                    "Alarm": f"{al.get('ime')} (Oblak)",
+                    "Kovanec": kovanec,
+                    "Cena ($)": ind["cena"],
+                    "Premik %": ind["cena_1h_pct"],
+                    "RVOL 1H": ind["rvol"]
                 }
-                zgodovina.append(zapis)
+                zgodovina.insert(0, zapis)
                 zadetki.append((zapis, tv_url, mexc_url))
         except Exception:
             continue
 
     if zadetki:
-        shrani_json(DATOTEKA_ZGODOVINA, zgodovina[-500:])
-        vrstice_mail = [f"🚨 SPROŽENI OBVESTILNI ALARMI ({zdaj_str}):\n"]
+        shrani_json(DATOTEKA_ZGODOVINA, zgodovina[:300])
+        vrstice_mail = [f"🚨 SPROŽENI OBVESTILNI ALARMI ({zdaj_slo}):\n"]
         for z, tv, mx in zadetki:
             vrstice_mail.append(
-                f"• {z['kovanec']} | Alarm: {z['alarm']}\n"
-                f"  Cena: ${z['cena']} | 1H: {z['cena_1h_pct']:+.2f}% | RVOL: {z['rvol']}x\n"
-                f"  Graf: {tv}\n  MEXC: {mx}\n"
+                f"• {z['Kovanec']} | Alarm: {z['Alarm']}\n"
+                f"  Cena: ${z['Cena ($)']} | 1H: {z['Premik %']:+.2f}% | RVOL: {z['RVOL 1H']}x\n"
+                f"  📈 TradingView: {tv}  |  ⚡ MEXC Futures: {mx}\n"
             )
         poslji_gmail_webhook(
             webhook_url,
             gmail_to,
-            f"🚨 Crypto Screener Alarm ({len(zadetki)} zadetkov)",
+            f"Super Screener - Alarm ({len(zadetki)} zadetkov)",
             "\n".join(vrstice_mail)
         )
         print(f"Poslanih {len(zadetki)} zadetkov na Gmail in shranjenih v zgodovino.")
