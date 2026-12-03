@@ -153,5 +153,527 @@
     "cena_1h_pct": 9.79,
     "rvol": 2.09,
     "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "BTCUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 53687.4,
+    "cena_1h_pct": 1.29,
+    "rvol": 0.47,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ETHUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 1538.64,
+    "cena_1h_pct": 0.57,
+    "rvol": 0.21,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ZECUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 729.52,
+    "cena_1h_pct": 1.71,
+    "rvol": 0.18,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SOXLUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 42.16,
+    "cena_1h_pct": 1.74,
+    "rvol": 0.76,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SOLUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 65.82,
+    "cena_1h_pct": 0.8,
+    "rvol": 0.14,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "XAUUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 3721.4,
+    "cena_1h_pct": 0.39,
+    "rvol": 0.88,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SILVERUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 46.25,
+    "cena_1h_pct": 0.59,
+    "rvol": 0.35,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SKHYNIXSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 1007.08,
+    "cena_1h_pct": 0.78,
+    "rvol": 0.32,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "MUSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 734.55,
+    "cena_1h_pct": 1.37,
+    "rvol": 1.19,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "EVAAUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 9.7321,
+    "cena_1h_pct": 2.28,
+    "rvol": 0.26,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "XRPUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.8879,
+    "cena_1h_pct": 1.04,
+    "rvol": 0.35,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "NVIDIAUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 149.62,
+    "cena_1h_pct": 0.48,
+    "rvol": 0.53,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SNDKSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 91.6,
+    "cena_1h_pct": 1.24,
+    "rvol": 0.62,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "XAUTUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 3701.36,
+    "cena_1h_pct": 0.39,
+    "rvol": 0.51,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SKHYSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 135.27,
+    "cena_1h_pct": 0.6,
+    "rvol": 0.46,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "KORUUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 8.318,
+    "cena_1h_pct": 1.11,
+    "rvol": 0.7,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "HYPEUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 60.609,
+    "cena_1h_pct": 1.09,
+    "rvol": 0.18,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "NEARUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 3.116,
+    "cena_1h_pct": 1.07,
+    "rvol": 0.31,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "PEPEUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 3.2275e-06,
+    "cena_1h_pct": 1.06,
+    "rvol": 0.27,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SPCXSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 138.77,
+    "cena_1h_pct": 0.37,
+    "rvol": 0.32,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "TESLAUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 420.13,
+    "cena_1h_pct": 0.33,
+    "rvol": 0.1,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "TAOUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 168.47,
+    "cena_1h_pct": 1.28,
+    "rvol": 0.21,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SUIUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.621,
+    "cena_1h_pct": 0.81,
+    "rvol": 0.4,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "CRCLSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 45.77,
+    "cena_1h_pct": 0.68,
+    "rvol": 0.77,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "DOGEUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.05446,
+    "cena_1h_pct": 0.44,
+    "rvol": 0.16,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "RIVERUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.9832,
+    "cena_1h_pct": 3.69,
+    "rvol": 0.12,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "SAMSUNGSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 150.95,
+    "cena_1h_pct": 0.39,
+    "rvol": 0.18,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "MSTRSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 73.56,
+    "cena_1h_pct": 1.83,
+    "rvol": 0.47,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "WLDUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.2272,
+    "cena_1h_pct": 0.75,
+    "rvol": 0.1,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "INTCSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 60.54,
+    "cena_1h_pct": 0.77,
+    "rvol": 0.51,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "XLMUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.11402,
+    "cena_1h_pct": 0.95,
+    "rvol": 0.2,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "MUUUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 13.79,
+    "cena_1h_pct": 2.6,
+    "rvol": 0.51,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "LINKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 8.385,
+    "cena_1h_pct": 0.78,
+    "rvol": 0.15,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "EWYUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 152.02,
+    "cena_1h_pct": 0.37,
+    "rvol": 0.27,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "GOOGLSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 288.62,
+    "cena_1h_pct": 0.28,
+    "rvol": 0.23,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "AVGOSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 338.99,
+    "cena_1h_pct": 0.41,
+    "rvol": 0.57,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "HBARUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.04863,
+    "cena_1h_pct": 1.06,
+    "rvol": 0.37,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "DRAMUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 42.88,
+    "cena_1h_pct": 0.68,
+    "rvol": 0.44,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "NBISSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 102.01,
+    "cena_1h_pct": 1.47,
+    "rvol": 0.16,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ENAUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.09713,
+    "cena_1h_pct": 0.68,
+    "rvol": 0.27,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "AVAXUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 6.034,
+    "cena_1h_pct": 0.52,
+    "rvol": 0.17,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "BLESSUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.013475,
+    "cena_1h_pct": 2.4,
+    "rvol": 0.1,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "UNIUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 4.402,
+    "cena_1h_pct": 0.8,
+    "rvol": 0.35,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "TRUMPOFFICIALUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.781,
+    "cena_1h_pct": 1.96,
+    "rvol": 0.36,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "AAVEUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 88.2,
+    "cena_1h_pct": 0.67,
+    "rvol": 0.22,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "TSMSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 372.34,
+    "cena_1h_pct": 0.32,
+    "rvol": 0.14,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ONDOUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.2613,
+    "cena_1h_pct": 0.89,
+    "rvol": 0.26,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "PUMPFUNUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.00262,
+    "cena_1h_pct": 1.47,
+    "rvol": 0.11,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "LITUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 2.4235,
+    "cena_1h_pct": 0.3,
+    "rvol": 0.81,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "DOTUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.613,
+    "cena_1h_pct": 0.33,
+    "rvol": 0.22,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "BNBUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 521.5,
+    "cena_1h_pct": 0.98,
+    "rvol": 0.54,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ASTERUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.4022,
+    "cena_1h_pct": 0.37,
+    "rvol": 0.53,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "AMDSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 458.65,
+    "cena_1h_pct": 0.77,
+    "rvol": 0.19,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "MRVLSTOCKUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 154.74,
+    "cena_1h_pct": 0.89,
+    "rvol": 0.28,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "LTCUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 39.69,
+    "cena_1h_pct": 0.3,
+    "rvol": 0.1,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "FETUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.1143,
+    "cena_1h_pct": 0.7,
+    "rvol": 0.36,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "ICPUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 1.824,
+    "cena_1h_pct": 0.22,
+    "rvol": 0.76,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 10:06 UTC",
+    "kovanec": "FARTCOINUSDT",
+    "alarm": "TEST OBVESTILO OBLAK",
+    "cena": 0.08075,
+    "cena_1h_pct": 0.77,
+    "rvol": 0.36,
+    "vir": "Oblak 24/7"
   }
 ]
