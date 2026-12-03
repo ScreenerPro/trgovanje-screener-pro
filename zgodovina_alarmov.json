@@ -1,5 +1,21 @@
 [
   {
+    "Čas": "03.12.2026 17:50:06",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "DRAMUSDT",
+    "Cena ($)": 44.81,
+    "Premik %": 1.13,
+    "RVOL 1H": 1.43
+  },
+  {
+    "Čas": "03.12.2026 17:50:06",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "SOXLUSDT",
+    "Cena ($)": 48.43,
+    "Premik %": 2.82,
+    "RVOL 1H": 3.29
+  },
+  {
     "Čas": "03.12.2026 15:45:01",
     "Alarm": "Pump +5% & RVOL (Oblak)",
     "Kovanec": "MVLLUSDT",
