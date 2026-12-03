@@ -1,5 +1,53 @@
 [
   {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "MVLLUSDT",
+    "Cena ($)": 10.112,
+    "Premik %": 8.45,
+    "RVOL 1H": 13.28
+  },
+  {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "ARBUSDT",
+    "Cena ($)": 0.12002,
+    "Premik %": 5.83,
+    "RVOL 1H": 2.41
+  },
+  {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "TRUMPOFFICIALUSDT",
+    "Cena ($)": 0.83,
+    "Premik %": 5.06,
+    "RVOL 1H": 2.74
+  },
+  {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "SNXXUSDT",
+    "Cena ($)": 2.425,
+    "Premik %": 9.04,
+    "RVOL 1H": 3.36
+  },
+  {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "HYPEUSDT",
+    "Cena ($)": 63.675,
+    "Premik %": 5.07,
+    "RVOL 1H": 2.56
+  },
+  {
+    "Čas": "03.12.2026 15:45:01",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "ZECUSDT",
+    "Cena ($)": 852.12,
+    "Premik %": 11.43,
+    "RVOL 1H": 2.75
+  },
+  {
     "Čas": "03.12.2026 11:50:30",
     "Alarm": "Squeeze Preboj 1H (Oblak)",
     "Kovanec": "SNDKSTOCKUSDT",
