@@ -1,5 +1,325 @@
 [
   {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "APTUSDT",
+    "Cena ($)": 0.3566,
+    "Premik %": 0.34,
+    "RVOL 1H": 1.29
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "FARTCOINUSDT",
+    "Cena ($)": 0.0806,
+    "Premik %": 0.59,
+    "RVOL 1H": 0.7
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "XPDUSDT",
+    "Cena ($)": 974.02,
+    "Premik %": 0.64,
+    "RVOL 1H": 0.36
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "ICPUSDT",
+    "Cena ($)": 1.827,
+    "Premik %": 0.38,
+    "RVOL 1H": 2.15
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "FETUSDT",
+    "Cena ($)": 0.1141,
+    "Premik %": 0.53,
+    "RVOL 1H": 0.95
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "LTCUSDT",
+    "Cena ($)": 39.68,
+    "Premik %": 0.28,
+    "RVOL 1H": 0.82
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "MRVLSTOCKUSDT",
+    "Cena ($)": 155.58,
+    "Premik %": 1.43,
+    "RVOL 1H": 0.69
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "AMDSTOCKUSDT",
+    "Cena ($)": 461.73,
+    "Premik %": 1.45,
+    "RVOL 1H": 2.2
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "ASTERUSDT",
+    "Cena ($)": 0.4044,
+    "Premik %": 0.92,
+    "RVOL 1H": 1.49
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "APEUSDT",
+    "Cena ($)": 0.0509,
+    "Premik %": 0.39,
+    "RVOL 1H": 0.29
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "DOTUSDT",
+    "Cena ($)": 0.6116,
+    "Premik %": 0.1,
+    "RVOL 1H": 2.57
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "PUMPFUNUSDT",
+    "Cena ($)": 0.002616,
+    "Premik %": 1.32,
+    "RVOL 1H": 0.68
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "ONDOUSDT",
+    "Cena ($)": 0.2603,
+    "Premik %": 0.5,
+    "RVOL 1H": 1.05
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "TSMSTOCKUSDT",
+    "Cena ($)": 373.39,
+    "Premik %": 0.6,
+    "RVOL 1H": 0.74
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "UNIUSDT",
+    "Cena ($)": 4.395,
+    "Premik %": 0.64,
+    "RVOL 1H": 1.33
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "AVAXUSDT",
+    "Cena ($)": 6.011,
+    "Premik %": 0.13,
+    "RVOL 1H": 0.48
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "INJUSDT",
+    "Cena ($)": 5.851,
+    "Premik %": 1.0,
+    "RVOL 1H": 0.62
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "NBISSTOCKUSDT",
+    "Cena ($)": 102.64,
+    "Premik %": 2.1,
+    "RVOL 1H": 0.75
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "NAS100USDT",
+    "Cena ($)": 27218.0,
+    "Premik %": 0.19,
+    "RVOL 1H": 0.84
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "DRAMUSDT",
+    "Cena ($)": 43.11,
+    "Premik %": 1.22,
+    "RVOL 1H": 1.13
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "QQQSTOCKUSDT",
+    "Cena ($)": 663.99,
+    "Premik %": 0.22,
+    "RVOL 1H": 2.68
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "ADAUSDT",
+    "Cena ($)": 0.1367,
+    "Premik %": 0.22,
+    "RVOL 1H": 0.35
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "HBARUSDT",
+    "Cena ($)": 0.04849,
+    "Premik %": 0.77,
+    "RVOL 1H": 0.95
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "AVGOSTOCKUSDT",
+    "Cena ($)": 339.6,
+    "Premik %": 0.6,
+    "RVOL 1H": 1.15
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "EWYUSDT",
+    "Cena ($)": 152.51,
+    "Premik %": 0.69,
+    "RVOL 1H": 1.04
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "QNTUSDT",
+    "Cena ($)": 134.96,
+    "Premik %": 0.66,
+    "RVOL 1H": 0.24
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "LINKUSDT",
+    "Cena ($)": 8.372,
+    "Premik %": 0.62,
+    "RVOL 1H": 1.17
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "MUUUSDT",
+    "Cena ($)": 14.04,
+    "Premik %": 4.46,
+    "RVOL 1H": 1.06
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "XLMUSDT",
+    "Cena ($)": 0.11362,
+    "Premik %": 0.59,
+    "RVOL 1H": 0.85
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "INTCSTOCKUSDT",
+    "Cena ($)": 60.68,
+    "Premik %": 1.0,
+    "RVOL 1H": 1.4
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "WLDUSDT",
+    "Cena ($)": 0.2266,
+    "Premik %": 0.49,
+    "RVOL 1H": 0.61
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "SAMSUNGSTOCKUSDT",
+    "Cena ($)": 151.68,
+    "Premik %": 0.88,
+    "RVOL 1H": 1.0
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "RIVERUSDT",
+    "Cena ($)": 0.9848,
+    "Premik %": 3.86,
+    "RVOL 1H": 0.47
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "SNXXUSDT",
+    "Cena ($)": 2.214,
+    "Premik %": 4.09,
+    "RVOL 1H": 0.91
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "DOGEUSDT",
+    "Cena ($)": 0.05434,
+    "Premik %": 0.22,
+    "RVOL 1H": 1.63
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "TAOUSDT",
+    "Cena ($)": 168.59,
+    "Premik %": 1.35,
+    "RVOL 1H": 1.0
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "SUIUSDT",
+    "Cena ($)": 0.6176,
+    "Premik %": 0.26,
+    "RVOL 1H": 1.97
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "SPCXSTOCKUSDT",
+    "Cena ($)": 138.81,
+    "Premik %": 0.4,
+    "RVOL 1H": 1.4
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "TESLAUSDT",
+    "Cena ($)": 420.06,
+    "Premik %": 0.32,
+    "RVOL 1H": 5.32
+  },
+  {
+    "Čas": "03.12.2026 11:39:23",
+    "Alarm": "TEST OBVESTILO OBLAK (Oblak)",
+    "Kovanec": "ANTHROPICUSDT",
+    "Cena ($)": 117.2,
+    "Premik %": 0.9,
+    "RVOL 1H": 0.73
+  },
+  {
     "Čas": "03.12.2026 06:46:27",
     "Alarm": "Pump +5% & RVOL",
     "Kovanec": "RTUSDT",
