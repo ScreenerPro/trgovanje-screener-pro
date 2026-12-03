@@ -649,8 +649,45 @@ def prikazi_dnevno_porocilo(df, cfg, poslji_tg_fn, poslji_gm_fn):
                     "MEXC Fut": st.column_config.LinkColumn("MEXC", display_text="⚡ Fut"),
                 }
             )
+    st.markdown("### 🌍 Makro trgi (S&P 500, Zlato, Srebro, Nafta) & Nasdaq delnice (ANT + Magnificent 7)")
+    makro_vrstice = []
+    for y_sim, y_naziv in [("^GSPC", "S&P 500"), ("GC=F", "Zlato"), ("SI=F", "Srebro"), ("CL=F", "Nafta WTI")]:
+        try:
+            u = "/".join(["https:/", "query1.finance." + "yahoo.com", "v8", "finance", "chart", y_sim]) + "?range=2d&interval=1d"
+            req_y = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req_y, timeout=5) as ry:
+                meta = json.loads(ry.read().decode("utf-8"))["chart"]["result"][0]["meta"]
+                c_zdaj = float(meta.get("regularMarketPrice") or 0)
+                c_prej = float(meta.get("chartPreviousClose") or c_zdaj)
+                pct_y = ((c_zdaj - c_prej) / c_prej) * 100.0 if c_prej > 0 else 0.0
+                if c_zdaj > 0:
+                    makro_vrstice.append({"Vir": "Makro", "Sredstvo": y_naziv, "Oznaka": y_sim, "Cena ($)": round(c_zdaj, 2), "24h %": round(pct_y, 2)})
+        except Exception:
+            pass
+
+    nasdaq_delnice = [
+        ("ANT", "Anthropic"), ("NVDA", "Nvidia"), ("AAPL", "Apple"), ("MSFT", "Microsoft"),
+        ("AMZN", "Amazon"), ("GOOGL", "Alphabet"), ("META", "Meta"), ("TSLA", "Tesla"),
+        ("AVGO", "Broadcom"), ("AMD", "AMD"), ("PLTR", "Palantir"), ("MSTR", "Strategy"), ("COIN", "Coinbase")
+    ]
+    for d_sim, d_naziv in nasdaq_delnice:
+        try:
+            u_nq = "/".join(["https:/", "api." + "nasdaq.com", "api", "quote", d_sim, "info?assetclass=stocks"])
+            req_nq = urllib.request.Request(u_nq, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req_nq, timeout=5) as rnq:
+                prim = json.loads(rnq.read().decode("utf-8"))["data"]["primaryData"]
+                c_nq = float(str(prim.get("lastSalePrice", "0")).replace("$", "").replace(",", ""))
+                pct_nq = float(str(prim.get("percentageChange", "0")).replace("%", "").replace("+", ""))
+                if c_nq > 0:
+                    makro_vrstice.append({"Vir": "Nasdaq", "Sredstvo": d_naziv, "Oznaka": d_sim, "Cena ($)": round(c_nq, 2), "24h %": round(pct_nq, 2)})
+        except Exception:
+            pass
+
+    if makro_vrstice:
+        st.dataframe(pd.DataFrame(makro_vrstice), use_container_width=True, hide_index=True)
 
     if poslji_email_btn:
+        makro_txt = "\n".join([f"- {m['Sredstvo']} ({m['Oznaka']}): ${m['Cena ($)']:,.2f} ({m['24h %']:+.2f}%)" for m in makro_vrstice])
         povzetek = (
             f"DNEVNO TRŽNO, MAKRO & PORTFELJSKO POROČILO ({datetime.now().strftime('%d.%m.%Y %H:%M')})\n\n"
             f"1. PREMIKI TRGA:\n"
@@ -662,9 +699,8 @@ def prikazi_dnevno_porocilo(df, cfg, poslji_tg_fn, poslji_gm_fn):
             f"- {btc_info['ma_txt'].replace('**', '')}\n"
             f"- {btc_info.get('analiza_tekst', '').replace('**', '')}\n\n"
             f"3. MAKRO (FRED):\n"
-            f"- FED Target Rate: {fed_rate['vrednost'] if fed_rate else '—'}% | US 10Y: {us10y_fred['vrednost'] if us10y_fred else '—'}% | US M2: ${us_m2_fred['vrednost'] if us_m2_fred else '—'}B\n"
+            f"- FED Target Rate: {fed_rate['vrednost'] if fed_rate else '—'}% | US 10Y: {us10y_fred['vrednost'] if us10y_fred else '—'}% | US M2: ${us_m2_fred['vrednost'] if us_m2_fred else '—'}B\n\n"
+            f"4. MAKRO TRGI & NASDAQ DELNICE (ANT + MAGNIFICENT 7):\n{makro_txt}\n"
         )
         ok = poslji_gm_fn(cfg.get("gmail_user", ""), cfg.get("gmail_app_pass", ""), cfg.get("gmail_to", ""), "[Super Screener PRO] Dnevno tržno, makro & portfeljsko poročilo", povzetek)
         st.success("✅ Dnevno poročilo je bilo poslano na tvoj Gmail!") if ok else st.warning("⚠️ Gmail ni nastavljen (preveri zavihek Alarmi).")
-
-
