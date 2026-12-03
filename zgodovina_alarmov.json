@@ -126,5 +126,32 @@
     "Cena ($)": 59.62,
     "Premik %": 26.9,
     "RVOL 1H": 3.16
+  },
+  {
+    "cas": "2026-12-03 09:56 UTC",
+    "kovanec": "XAUUSDT",
+    "alarm": "Squeeze Preboj 1H",
+    "cena": 3699.42,
+    "cena_1h_pct": 1.09,
+    "rvol": 1.7,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 09:56 UTC",
+    "kovanec": "XAUTUSDT",
+    "alarm": "Squeeze Preboj 1H",
+    "cena": 3681.34,
+    "cena_1h_pct": 1.06,
+    "rvol": 1.38,
+    "vir": "Oblak 24/7"
+  },
+  {
+    "cas": "2026-12-03 09:56 UTC",
+    "kovanec": "BTWUSDT",
+    "alarm": "Pump +5% & RVOL",
+    "cena": 2.5936,
+    "cena_1h_pct": 9.79,
+    "rvol": 2.09,
+    "vir": "Oblak 24/7"
   }
 ]
