@@ -1,0 +1,37 @@
+name: Oblacni Alarmi 24-7 (Gmail)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preveri-alarme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prenesi kodo iz repozitorija
+        uses: actions/checkout@v4
+
+      - name: Nastavi Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Namesti knjiznice
+        run: pip install -r requirements.txt
+
+      - name: Preveri alarme in poslji na Gmail
+        env:
+          GMAIL_WEBHOOK_URL: ${{ secrets.GMAIL_WEBHOOK_URL }}
+          GMAIL_TO: ${{ secrets.GMAIL_TO }}
+        run: python preveri_alarme_oblak.py
+
+      - name: Shrani zgodovino alarmov v repozitorij
+        run: |
+          git config --local user.email "github-actions[bot]@://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add zgodovina_alarmov.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Posodobljena zgodovina alarmov 24/7" && git push)
