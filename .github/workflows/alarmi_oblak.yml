@@ -33,5 +33,5 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
-          git add zgodovina_alarmov.json zadnje_jutranje_porocilo.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Posodobljena zgodovina alarmov 24/7" && git push)
+          git add zgodovina_alarmov.json zadnje_jutranje_porocilo.txt trzni_posnetek.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Posodobljena zgodovina alarmov in trzni posnetek 24/7" && git push)
