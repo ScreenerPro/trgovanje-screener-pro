@@ -262,22 +262,43 @@ def izracunaj_dnevni_vwap_pct(svecke_ohlcv):
 
 def analiziraj_tf(cene, volumni=None, z_oscilatorji=False):
     if len(cene) < 25:
-        return {"order": "—", "squeeze": None, "preboj": 0, "hma9": np.nan, "hma21": np.nan, "ema21": np.nan, "ema50": np.nan, "vwma21": np.nan, "h21_nad_vw_e50": False, "rvol": None, "rsi": None, "rsi_ma": None, "stoch_k": None, "stoch_d": None}
-    s = pd.Series(cene)
-    cena = s.iloc[-1]
+        return {"order": "—", "vwma_struktura": "—", "squeeze": None, "preboj": 0, "cena": np.nan, "cena_p": np.nan, "hma9": np.nan, "hma9_p": np.nan, "hma21": np.nan, "hma21_p": np.nan, "ema21": np.nan, "ema21_p": np.nan, "ema50": np.nan, "ema50_p": np.nan, "ema200": np.nan, "ema200_p": np.nan, "vwma21": np.nan, "vwma21_p": np.nan, "h21_nad_vw_e50": False, "rvol": None, "rsi": None, "rsi_ma": None, "stoch_k": None, "stoch_d": None}
+    s = pd.Series(cene, dtype=float)
+    cena = float(s.iloc[-1])
+    cena_p = float(s.iloc[-2]) if len(s) >= 2 else np.nan
     h9_s = izracunaj_hma_serija(s, HMA_HITRA)
     h21_s = izracunaj_hma_serija(s, HMA_SREDNJA)
-    e21 = s.ewm(span=EMA_HITRA, adjust=False).mean().iloc[-1]
-    e50 = s.ewm(span=EMA_SREDNJA, adjust=False).mean().iloc[-1] if len(s) >= 40 else np.nan
-    e200 = s.ewm(span=EMA_MAKRO, adjust=False).mean().iloc[-1] if len(s) >= 180 else np.nan
-    h21, h21_p = h21_s.iloc[-1], (h21_s.iloc[-2] if len(h21_s) >= 2 else np.nan)
-    vwma21 = np.nan
+    e21_s = s.ewm(span=EMA_HITRA, adjust=False).mean()
+    e50_s = s.ewm(span=EMA_SREDNJA, adjust=False).mean() if len(s) >= 40 else pd.Series([np.nan] * len(s))
+    e200_s = s.ewm(span=EMA_MAKRO, adjust=False).mean() if len(s) >= 180 else pd.Series([np.nan] * len(s))
+
+    h9, h9_p = float(h9_s.iloc[-1]), (float(h9_s.iloc[-2]) if len(h9_s) >= 2 else np.nan)
+    h21, h21_p = float(h21_s.iloc[-1]), (float(h21_s.iloc[-2]) if len(h21_s) >= 2 else np.nan)
+    e21, e21_p = float(e21_s.iloc[-1]), (float(e21_s.iloc[-2]) if len(e21_s) >= 2 else np.nan)
+    e50, e50_p = float(e50_s.iloc[-1]), (float(e50_s.iloc[-2]) if len(e50_s) >= 2 else np.nan)
+    e200, e200_p = float(e200_s.iloc[-1]), (float(e200_s.iloc[-2]) if len(e200_s) >= 2 else np.nan)
+
+    vwma21, vwma21_p = np.nan, np.nan
     if volumni is not None and len(volumni) >= 21:
         vs = pd.Series(volumni[-21:], dtype=float)
         cs = pd.Series(cene[-21:], dtype=float)
         v_sum = float(vs.sum())
         if v_sum > 0:
             vwma21 = float((cs * vs).sum() / v_sum)
+        if len(volumni) >= 22:
+            vs_p = pd.Series(volumni[-22:-1], dtype=float)
+            cs_p = pd.Series(cene[-22:-1], dtype=float)
+            v_sum_p = float(vs_p.sum())
+            if v_sum_p > 0:
+                vwma21_p = float((cs_p * vs_p).sum() / v_sum_p)
+
+    vw_par = [("P", cena)]
+    for ozn, val in (("VW21", vwma21), ("H21", h21), ("E21", e21), ("E50", e50)):
+        if not np.isnan(val):
+            vw_par.append((ozn, float(val)))
+    vw_par.sort(key=lambda x: x[1], reverse=True)
+    vwma_struktura = " > ".join([x[0] for x in vw_par]) if not np.isnan(vwma21) else "—"
+
     h21_nad_vw_e50 = bool((not np.isnan(h21)) and (not np.isnan(vwma21)) and (not np.isnan(e50)) and (h21 > vwma21) and (h21 > e50))
     snop = [v for v in (h21, e21, e50) if not np.isnan(v)]
     sq = round(((max(snop) - min(snop)) / min(snop)) * 100.0, 2) if len(snop) >= 2 and min(snop) > 0 else None
@@ -285,11 +306,20 @@ def analiziraj_tf(cene, volumni=None, z_oscilatorji=False):
     rsi, rsi_ma, sk, sd = izracunaj_rsi_in_stoch(s) if z_oscilatorji else (None, None, None, None)
     return {
         "order": izracunaj_order_tekst(cena, h21, e21, e50, e200),
-        "squeeze": sq, "preboj": preboj, "hma9": h9_s.iloc[-1], "hma21": h21,
-        "ema21": e21, "ema50": e50, "vwma21": vwma21, "h21_nad_vw_e50": h21_nad_vw_e50,
+        "vwma_struktura": vwma_struktura,
+        "squeeze": sq, "preboj": preboj,
+        "cena": cena, "cena_p": cena_p,
+        "hma9": h9, "hma9_p": h9_p,
+        "hma21": h21, "hma21_p": h21_p,
+        "ema21": e21, "ema21_p": e21_p,
+        "ema50": e50, "ema50_p": e50_p,
+        "ema200": e200, "ema200_p": e200_p,
+        "vwma21": vwma21, "vwma21_p": vwma21_p,
+        "h21_nad_vw_e50": h21_nad_vw_e50,
         "rvol": izracunaj_rvol(volumni, 20),
         "rsi": rsi, "rsi_ma": rsi_ma, "stoch_k": sk, "stoch_d": sd
     }
+
 
 def poslji_telegram(token, chat_id, besedilo):
     if not token or not chat_id:
@@ -663,7 +693,17 @@ async def prenesi_vse_pro(status_cb=None, nacin_trga="FUTURES"):
                 "Bin OI (M $)": round(pod["bin_oi"] / 1e6, 2), "MEXC OI (M $)": round(pod["mexc_oi"] / 1e6, 2), "Skupni OI (M $)": round(pod["oi"] / 1e6, 2),
                 "Bin Spot Vol (M $)": round(pod["bin_sv"] / 1e6, 2), "MEXC Spot Vol (M $)": round(pod["mexc_sv"] / 1e6, 2), "Skupni Spot Vol (M $)": round(pod["sv"] / 1e6, 2),
                 "Skupni Fut Vol (M $)": round(pod["fv"] / 1e6, 2),
+                "Squeeze 15m %": tf15.get("squeeze"),
                 "Squeeze 1H %": tf1h.get("squeeze"),
+                "Squeeze 4H %": tf4h.get("squeeze"),
+                "Squeeze 1D %": tf1d.get("squeeze"),
+                "Od VWMA21 1H %": izracunaj_pct(pod.get("cena"), tf1h.get("vwma21")) if not np.isnan(tf1h.get("vwma21", np.nan)) else None,
+                "Od VWMA21 4H %": izracunaj_pct(pod.get("cena"), tf4h.get("vwma21")) if not np.isnan(tf4h.get("vwma21", np.nan)) else None,
+                "Od VWMA21 1D %": izracunaj_pct(pod.get("cena"), tf1d.get("vwma21")) if not np.isnan(tf1d.get("vwma21", np.nan)) else None,
+                "VWMA21 Struktura 1H": tf1h.get("vwma_struktura", "—"),
+                "VWMA21 Struktura 4H": tf4h.get("vwma_struktura", "—"),
+                "VWMA21 Struktura 1D": tf1d.get("vwma_struktura", "—"),
+                "_ma_raw": {"15m": tf15, "1H": tf1h, "4H": tf4h, "1D": tf1d},
                 "Order 15m": tf15.get("order", "—"), "Order 1H": tf1h.get("order", "—"), "Order 4H": tf4h.get("order", "—"), "Order 1D": tf1d.get("order", "—"),
                 "1D HMA9 %": a.get("d_hma9"), "1D HMA21 %": a.get("d_hma21"), "1D EMA50 %": izracunaj_pct(a.get("cena"), tf1d.get("ema50")) if not np.isnan(tf1d.get("ema50", np.nan)) else None, "1D EMA200 %": a.get("d_ema200"), "1W HMA9 %": a.get("w_hma9"), "1W HMA21 %": a.get("w_hma21"), "1W EMA30 %": a.get("w_ema30"), "4H H21>VW21&E50": bool(tf4h.get("h21_nad_vw_e50", False)),
                 "Cena 15m %": a.get("p_15m"), "Cena 1h %": a.get("p_1h"), "Cena 4h %": a.get("p_4h"), "Cena 24h %": a.get("p_24h"), "Cena 48h %": a.get("p_48h"), "Cena 72h %": a.get("p_72h"), "Cena 120h %": a.get("p_120h"),
@@ -980,18 +1020,135 @@ if modul == "SCREENER":
         f_st1d = st.selectbox("Stoch 1D:", ["Stoch 1D: Vse", "Stoch 1D: K > D", "Stoch 1D: K < D"], label_visibility="collapsed")
     with st5:
         f_st1w = st.selectbox("Stoch 1W:", ["Stoch 1W: Vse", "Stoch 1W: K > D", "Stoch 1W: K < D"], label_visibility="collapsed")
+    vsi_izbirni_stolpci = [c for c in df.columns if c not in ("Kovanec", "Graf", "MEXC Fut", "MEXC Spot", "CMC", "Na MEXC Fut", "Na MEXC Spot", "Na Binance", "_ma_raw")]
 
-    vsi_izbirni_stolpci = [c for c in df.columns if c not in ("Kovanec", "Graf", "MEXC Fut", "MEXC Spot", "CMC", "Na MEXC Fut", "Na MEXC Spot", "Na Binance")]
-    if pogled == "Osnovni + Oscilatorji & VWAP":
-        privzeti_st = ["CMC Rank", "Market Cap (M $)", "Vol / Mkt Cap %", "Lansiran", "Top Priložnost", "Preboj 1H", "Cena ($)", "VWAP 1m %", "VWAP 15m %", "VWAP 1H %", "Od EMA21 %", "Stoch K (1H)", "Stoch D (1H)", "RSI (1H)", "RSI MA (1H)", "RSI Status", "RVOL 1H", "Cena 1h %", "Cena 24h %"]
-    elif pogled == "Osnovni + Volumen & CMC":
-        privzeti_st = ["CMC Rank", "Market Cap (M $)", "Vol / Mkt Cap %", "Lansiran", "Top Priložnost", "Cena ($)", "RVOL 1H", "RVOL 4H", "RVOL 1D", "Avg Vol 3d (M $)", "Avg Vol 5d (M $)", "Avg Vol 10d (M $)", "Skupni OI (M $)", "Skupni Fut Vol (M $)", "Skupni Spot Vol (M $)"]
-    elif pogled == "Osnovni + HMA & Order":
-        privzeti_st = ["CMC Rank", "Lansiran", "Top Priložnost", "Preboj 1H", "Cena ($)", "Squeeze 1H %", "Order 15m", "Order 1H", "Order 4H", "Order 1D", "1D HMA9 %", "1D HMA21 %", "1W HMA9 %", "1W HMA21 %"]
-    else:
-        privzeti_st = vsi_izbirni_stolpci
+    with st.expander("🔀 Poljubno križanje & odnos drsečih sredin (TradingView MA Cross)", expanded=False):
+        mc1, mc2, mc3, mc4, mc5 = st.columns([1.0, 1.4, 1.6, 1.4, 1.1])
+        ma_moznosti = {"Cena (P)": "cena", "HMA 9": "hma9", "HMA 21": "hma21", "EMA 21": "ema21", "EMA 50": "ema50", "EMA 200": "ema200", "VWMA 21": "vwma21"}
+        with mc1:
+            mc_tf = st.selectbox("Okvir:", ["15m", "1H", "4H", "1D"], index=1, key="mc_tf")
+        with mc2:
+            mc_ma1 = st.selectbox("MA 1:", list(ma_moznosti.keys()), index=0, key="mc_ma1")
+        with mc3:
+            mc_pogoj = st.selectbox("Pogoj:", ["Izklopljeno", "je NAD (>)", "je POD (<)", "Crosses Up (preboj gor)", "Crosses Down (preboj dol)"], index=0, key="mc_pogoj")
+        with mc4:
+            mc_ma2 = st.selectbox("MA 2:", [k for k in ma_moznosti.keys() if k != "Cena (P)"], index=5, key="mc_ma2")
+        with mc5:
+            st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
+            mc_prikazi_col = st.checkbox("Stolpec %", value=True, key="mc_prikazi_col")
 
-    izbrani_stolpci = st.multiselect("Stolpci v tabeli (vklopi / izklopi posamezne stolpce):", vsi_izbirni_stolpci, default=[c for c in privzeti_st if c in vsi_izbirni_stolpci])
+    if mc_pogoj != "Izklopljeno" and "_ma_raw" in df.columns:
+        k1, k2 = ma_moznosti[mc_ma1], ma_moznosti[mc_ma2]
+        col_ma_diff = f"{mc_ma1} vs {mc_ma2} ({mc_tf}) %"
+        def _eval_ma_cross(raw_dict):
+            if not isinstance(raw_dict, dict):
+                return False, None
+            tfd = raw_dict.get(mc_tf, {})
+            v1, v2 = tfd.get(k1, np.nan), tfd.get(k2, np.nan)
+            v1_p, v2_p = tfd.get(k1 + "_p", np.nan), tfd.get(k2 + "_p", np.nan)
+            if v1 is None or v2 is None or np.isnan(v1) or np.isnan(v2) or v2 == 0:
+                return False, None
+            razlika_pct = round(((v1 - v2) / v2) * 100.0, 2)
+            if mc_pogoj == "je NAD (>)":
+                return (v1 > v2), razlika_pct
+            elif mc_pogoj == "je POD (<)":
+                return (v1 < v2), razlika_pct
+            elif mc_pogoj == "Crosses Up (preboj gor)":
+                ok = (not np.isnan(v1_p)) and (not np.isnan(v2_p)) and (v1_p <= v2_p) and (v1 > v2)
+                return ok, razlika_pct
+            elif mc_pogoj == "Crosses Down (preboj dol)":
+                ok = (not np.isnan(v1_p)) and (not np.isnan(v2_p)) and (v1_p >= v2_p) and (v1 < v2)
+                return ok, razlika_pct
+            return False, razlika_pct
+
+        rezultati_mc = df["_ma_raw"].apply(_eval_ma_cross)
+        maska_mc = [r[0] for r in rezultati_mc]
+        df[col_ma_diff] = [r[1] for r in rezultati_mc]
+        df = df[maska_mc]
+        if mc_prikazi_col and col_ma_diff not in vsi_izbirni_stolpci:
+            vsi_izbirni_stolpci.insert(0, col_ma_diff)
+
+    tv_seti = {
+        "Overview": ["CMC Rank", "Market Cap (M $)", "Top Priložnost", "Preboj 1H", "Cena ($)", "Cena 1h %", "Cena 24h %", "Skupni Fut Vol (M $)", "Skupni OI (M $)", "RVOL 1H", "Od VWMA21 1H %"],
+        "Squeeze & VWMA": ["Top Priložnost", "Preboj 1H", "Cena ($)", "Squeeze 15m %", "Squeeze 1H %", "Squeeze 4H %", "Squeeze 1D %", "Od VWMA21 1H %", "Od VWMA21 4H %", "Od VWMA21 1D %", "VWMA21 Struktura 1H", "VWMA21 Struktura 4H", "VWMA21 Struktura 1D", "RVOL 1H"],
+        "Performance": ["Cena ($)", "Cena 15m %", "Cena 1h %", "Cena 4h %", "Cena 24h %", "Cena 48h %", "Cena 72h %", "Cena 120h %", "OI 4h %", "OI 24h %", "OI 72h %", "OI 168h %"],
+        "Volume & OI": ["Cena ($)", "Skupni OI (M $)", "Bin OI (M $)", "MEXC OI (M $)", "OI 4h %", "OI 24h %", "Skupni Fut Vol (M $)", "Skupni Spot Vol (M $)", "Vol / Mkt Cap %", "RVOL 1H", "RVOL 4H", "RVOL 1D", "Avg Vol 3d (M $)", "Bin Funding %", "MEXC Funding %"],
+        "Oscillators": ["Cena ($)", "RSI (15m)", "RSI (1H)", "RSI MA (1H)", "RSI Status", "RSI (4H)", "RSI Status (4H)", "RSI (1D)", "RSI Status (1D)", "Stoch (15m)", "Stoch (1H)", "Stoch K (1H)", "Stoch D (1H)", "Stoch (4H)", "Stoch (1D)", "Stoch (1W)"],
+        "Trend-Following": ["Cena ($)", "Order 15m", "Order 1H", "Order 4H", "Order 1D", "Od EMA21 %", "1D HMA9 %", "1D HMA21 %", "1D EMA50 %", "1D EMA200 %", "1W HMA9 %", "1W HMA21 %", "1W EMA30 %", "4H H21>VW21&E50"],
+        "Custom": []
+    }
+
+    tv_kategorije = {
+        "📌 Osnova & CMC": ["⭐ Watchlista", "Tip", "CMC Rank", "Market Cap (M $)", "Vol / Mkt Cap %", "Lansiran", "Top Priložnost", "Preboj 1H", "Cena ($)"],
+        "🔥 Squeeze & VWMA": ["Squeeze 15m %", "Squeeze 1H %", "Squeeze 4H %", "Squeeze 1D %", "Od VWMA21 1H %", "Od VWMA21 4H %", "Od VWMA21 1D %", "VWMA21 Struktura 1H", "VWMA21 Struktura 4H", "VWMA21 Struktura 1D"],
+        "📈 Premiki Cena & OI": ["Cena 15m %", "Cena 1h %", "Cena 4h %", "Cena 24h %", "Cena 48h %", "Cena 72h %", "Cena 120h %", "OI 4h %", "OI 24h %", "OI 72h %", "OI 168h %"],
+        "💧 Likvidnost & Vol": ["Skupni OI (M $)", "Bin OI (M $)", "MEXC OI (M $)", "Skupni Fut Vol (M $)", "Skupni Spot Vol (M $)", "Bin Spot Vol (M $)", "MEXC Spot Vol (M $)", "RVOL 1H", "RVOL 4H", "RVOL 1D", "Avg Vol 3d (M $)", "Avg Vol 5d (M $)", "Avg Vol 10d (M $)", "Bin Funding %", "MEXC Funding %"],
+        "🧭 Oscilatorji & Trend": ["VWAP 1m %", "VWAP 15m %", "VWAP 1H %", "Od EMA21 %", "RSI (15m)", "RSI MA (15m)", "RSI Status (15m)", "RSI (1H)", "RSI MA (1H)", "RSI Status", "RSI (4H)", "RSI MA (4H)", "RSI Status (4H)", "RSI (1D)", "RSI MA (1D)", "RSI Status (1D)", "Stoch (15m)", "Stoch K (15m)", "Stoch D (15m)", "Stoch (1H)", "Stoch K (1H)", "Stoch D (1H)", "Stoch (4H)", "Stoch K (4H)", "Stoch D (4H)", "Stoch (1D)", "Stoch K (1D)", "Stoch D (1D)", "Stoch (1W)", "Stoch K (1W)", "Stoch D (1W)", "Order 15m", "Order 1H", "Order 4H", "Order 1D", "1D HMA9 %", "1D HMA21 %", "1D EMA50 %", "1D EMA200 %", "1W HMA9 %", "1W HMA21 %", "1W EMA30 %", "4H H21>VW21&E50", "Sveče 15m", "Sveče 1H", "Sveče 4H", "Sveče 1D"]
+    }
+
+    if "tv_aktivni_set" not in st.session_state:
+        st.session_state["tv_aktivni_set"] = "Overview"
+    if "tv_custom_cols" not in st.session_state:
+        st.session_state["tv_custom_cols"] = [c for c in tv_seti["Overview"] if c in vsi_izbirni_stolpci]
+
+    izbrani_set = st.radio(
+        "📊 Pogled tabele (TradingView slog):",
+        list(tv_seti.keys()),
+        index=list(tv_seti.keys()).index(st.session_state["tv_aktivni_set"]),
+        horizontal=True,
+        label_visibility="collapsed"
+    )
+    if izbrani_set != st.session_state["tv_aktivni_set"]:
+        st.session_state["tv_aktivni_set"] = izbrani_set
+        if izbrani_set != "Custom":
+            st.session_state["tv_custom_cols"] = [c for c in tv_seti[izbrani_set] if c in vsi_izbirni_stolpci]
+        st.rerun()
+
+    with st.expander("⚙️ Stolpci (Columns — prilagodi posamezne stolpce po skupinah)", expanded=False):
+        b_col1, b_col2, b_col3 = st.columns([1.2, 1.2, 3.6])
+        with b_col1:
+            if st.button("✅ Izberi vse", use_container_width=True):
+                st.session_state["tv_aktivni_set"] = "Custom"
+                st.session_state["tv_custom_cols"] = list(vsi_izbirni_stolpci)
+                for c in vsi_izbirni_stolpci:
+                    st.session_state[f"chk_col_{c}"] = True
+                st.rerun()
+        with b_col2:
+            if st.button("🧹 Počisti na minimum", use_container_width=True):
+                st.session_state["tv_aktivni_set"] = "Custom"
+                st.session_state["tv_custom_cols"] = ["Cena ($)", "Top Priložnost"]
+                for c in vsi_izbirni_stolpci:
+                    st.session_state[f"chk_col_{c}"] = c in ("Cena ($)", "Top Priložnost")
+                st.rerun()
+        with b_col3:
+            st.caption("Kljukice takoj prilagodijo prikaz stolpcev (preklopi na pogled **Custom**).")
+
+        kat_cols = st.columns(len(tv_kategorije))
+        trenutni_set_cols = set(st.session_state["tv_custom_cols"])
+        novi_izbrani = []
+        sprememba_chk = False
+        for idx_k, (kat_ime, kat_seznam) in enumerate(tv_kategorije.items()):
+            with kat_cols[idx_k]:
+                st.markdown(f"**{kat_ime}**")
+                for col_ime in kat_seznam:
+                    if col_ime in vsi_izbirni_stolpci:
+                        privz = col_ime in trenutni_set_cols
+                        oznaceno = st.checkbox(col_ime, value=privz, key=f"chk_col_{col_ime}")
+                        if oznaceno:
+                            novi_izbrani.append(col_ime)
+                        if oznaceno != privz:
+                            sprememba_chk = True
+        if sprememba_chk:
+            st.session_state["tv_aktivni_set"] = "Custom"
+            st.session_state["tv_custom_cols"] = novi_izbrani
+            st.rerun()
+
+    izbrani_stolpci = [c for c in st.session_state["tv_custom_cols"] if c in vsi_izbirni_stolpci]
+    if mc_pogoj != "Izklopljeno" and mc_prikazi_col:
+        col_ma_diff = f"{mc_ma1} vs {mc_ma2} ({mc_tf}) %"
+        if col_ma_diff in df.columns and col_ma_diff not in izbrani_stolpci:
+            izbrani_stolpci = [col_ma_diff] + izbrani_stolpci
+
 
 
     if f_preboj:
@@ -1184,9 +1341,24 @@ if modul == "SCREENER":
 * **🎯 Zgodnji zagon (Idealen zgodnji vstop):** Kovanec je še tik ob `EMA 21` (**-0,5 % do +3,0 %**), na `24h` še ni pobegnil (**-2,0 % do +7,0 %**), je že **nad dnevnim VWAP (`> 0 %`)** in ima **RVOL 1H >= 1,5**.
         """)
 
+    pct_stolpci = [
+        c for c in df_prikaz.columns
+        if c.endswith("%") and not c.startswith("Squeeze") and c != "Vol / Mkt Cap %"
+    ]
+
+    def _barva_pct(val):
+        if pd.isna(val) or not isinstance(val, (int, float)):
+            return ""
+        if val > 0:
+            return "color: #16c784; font-weight: 600;"
+        elif val < 0:
+            return "color: #ea3943; font-weight: 600;"
+        return "color: #9ca3af;"
+
+    df_styled = df_prikaz.style.map(_barva_pct, subset=pct_stolpci) if pct_stolpci else df_prikaz
 
     st.dataframe(
-        df_prikaz,
+        df_styled,
         use_container_width=True,
         height=740,
         hide_index=True,
@@ -1197,8 +1369,11 @@ if modul == "SCREENER":
             "MEXC Spot": st.column_config.LinkColumn("Spot", display_text="💰 Spot", pinned=True),
             "CMC": st.column_config.LinkColumn("CMC", display_text="🌐 CMC", pinned=True),
             "Cena ($)": st.column_config.NumberColumn("Cena (₿)" if valuta_btc else "Cena ($)", format="%.8f ₿" if valuta_btc else "$%.4f"),
+            **{c: st.column_config.NumberColumn(c, format="%.2f%%") for c in pct_stolpci},
+            **{c: st.column_config.NumberColumn(c, format="%.2f%%") for c in df_prikaz.columns if c.startswith("Squeeze")},
         }
     )
+
 elif modul == "PRESET":
     import importlib
     import preset_screenerji
