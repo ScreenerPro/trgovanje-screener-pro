@@ -9,7 +9,7 @@ def prikazi_preset_screenerje(df):
         return
 
     df_delovni = df.copy()
-    for col in ("1D EMA200 %", "1W EMA30 %", "1D HMA9 %", "1D HMA21 %", "Squeeze 1H %", "Od EMA21 %", "VWAP 1H %", "VWAP 15m %", "Cena 15m %", "Cena 1h %", "Cena 4h %", "Cena 24h %", "RVOL 1H", "RVOL 4H", "RVOL 1D", "OI 4h %", "OI 24h %", "Skupni Fut Vol (M $)", "Skupni OI (M $)", "Bin Funding %", "MEXC Funding %", "Stoch K (1H)", "Stoch D (1H)", "Stoch K (1D)", "Stoch D (1D)", "RSI (1H)", "RSI MA (1H)"):
+    for col in ("1D EMA200 %", "1W EMA30 %", "1D HMA9 %", "1D HMA21 %", "Squeeze 1H %", "Od EMA21 %", "Od VWMA21 1H %", "VWAP 1H %", "VWAP 15m %", "Cena 15m %", "Cena 1h %", "Cena 4h %", "Cena 24h %", "RVOL 1H", "RVOL 4H", "RVOL 1D", "OI 4h %", "OI 24h %", "Skupni Fut Vol (M $)", "Skupni OI (M $)", "Bin Funding %", "MEXC Funding %", "Stoch K (15m)", "Stoch D (15m)", "Stoch K (1H)", "Stoch D (1H)", "Stoch K (1D)", "Stoch D (1D)", "RSI (15m)", "RSI (1H)", "RSI MA (1H)"):
         if col in df_delovni.columns:
             df_delovni[col] = pd.to_numeric(df_delovni[col], errors="coerce")
 
@@ -69,7 +69,7 @@ def prikazi_preset_screenerje(df):
     with c_sklop:
         sklop = st.radio(
             "Izberi sklop:",
-            ["1️⃣ Sklop A: Makro & Voditelji", "2️⃣ Sklop B: Večdnevni Swing (Mreže)", "3️⃣ Sklop C: 1H Intraday"],
+            ["1️⃣ Sklop A: Makro & Voditelji", "2️⃣ Sklop B: Večdnevni Swing (Mreže)", "3️⃣ Sklop C: 1H Intraday", "4️⃣ Sklop D: Long into Short & Likvidnost"],
             horizontal=False
         )
     with c_mreza:
@@ -86,11 +86,18 @@ def prikazi_preset_screenerje(df):
                 "8. 💎 Mreža 4: Dno & Blato — Zgodnji obrat iz kapitulacije",
                 "9. 🔄 Mreža 5: Strukturni preobrat (P < 1D E50/E200, P > 1D HMA21, 4H H21 > VWMA21 & E50)"
             ])
-        else:
+        elif sklop.startswith("3️⃣"):
             izbor = st.selectbox("Preset Screener:", [
                 "6. ⚡ Intraday 1: Zagon nad VWAP (Trend Runner)",
                 "7. 🔥 Intraday 2: Zgodnji OI + RVOL impulz (+0.5% do +3.5%)"
             ])
+        else:
+            izbor = st.selectbox("Preset Screener:", [
+                "10. 🚀 Faza 1–2 LONG: Squeeze & OI Build-up Preboj",
+                "11. 🔥 Faza 3 OPOZORILO: Vrhunec evforije (Exit Liquidity)",
+                "12. 🔻 Faza 4 SHORT: Mean Reversion (Long Flush obrat)"
+            ])
+
     with c_mexc:
         st.write("")
         samo_mexc_fut = st.checkbox("Samo MEXC Futures", value=True, key="preset_samo_mexc")
@@ -184,6 +191,43 @@ def prikazi_preset_screenerje(df):
         opis_vstop = "VWAP 1H (+0.1 % do +3.5 %) + VWAP 15m > 0 % + RVOL 1H ≥ 1.4 + Stoch K > D (1H) + RSI nad MA (1H)."
         zakaj_deluje = "Cena je nad 15m in 1H VWAP (povprečno ceno dnevnih kupcev), kar pomeni, da imajo kupci nadzor nad sejo, hkrati pa cena še ni pobegnila več kot 3.5 % nad VWAP. Najbolje deluje v aktivnih evropskih in ameriških trgovalnih urah."
         pravila_izhod = "🛑 SL: pod 1H swing low - 0.5 ATR | ⏱️ Časovni stop: 4 ure brez premika | ✅ +1R: premik SL na vstop."
+    elif izbor.startswith("10."):
+        rez = df_delovni[
+            likv &
+            (df_delovni["Squeeze 1H %"] <= 2.8) &
+            (df_delovni["OI 4h %"] >= 2.0) &
+            (df_delovni["RVOL 1H"] >= 1.5) &
+            (df_delovni["Stoch K (1H)"] > df_delovni["Stoch D (1H)"]) &
+            (df_delovni["Od VWMA21 1H %"].between(0.0, 5.0)) &
+            (df_delovni["Funding %"].fillna(0) <= 0.03)
+        ].sort_values("OI 4h %", ascending=False)
+        opis_vstop = "Squeeze 1H ≤ 2.8 % + OI 4h ≥ +2.0 % + RVOL 1H ≥ 1.5 + Stoch K > D (1H) + cena tik nad VWMA21 1H (0 % do +5 %) + Funding ≤ +0.03 %."
+        zakaj_deluje = "Faza 1–2 (Nabiranje goriva -> Preboj): V ozki konsolidaciji se polni bazen likvidnosti (OI narašča), nevtralen/nizek funding pa preprečuje prenatrpanost. Ko RVOL ≥ 1.5 in Stoch K > D potisneta ceno nad vrh razpona, se sprožijo stop-lossi kratkih pozicij (Short Squeeze)."
+        pravila_izhod = "🛑 SL: pod dnom 1H stisnjenosti - 0.5 ATR | 🎯 TP1: ko cena doseže +8 % nad VWMA21 1H (Faza 3) | ✅ +1R: premik SL na vstop."
+    elif izbor.startswith("11."):
+        rez = df_delovni[
+            likv &
+            (df_delovni["Od VWMA21 1H %"] >= 8.0) &
+            (df_delovni["Od EMA21 %"] >= 6.0) &
+            (df_delovni["RSI (1H)"] >= 75.0) &
+            (df_delovni["RVOL 1H"] >= 2.5)
+        ].sort_values("Od VWMA21 1H %", ascending=False)
+        opis_vstop = "Ekstremna raztegnjenost nad VWMA21 1H (≥ +8 %) in EMA21 (≥ +6 %) + RSI (1H) ≥ 75 + RVOL 1H ≥ 2.5."
+        zakaj_deluje = "Faza 3 (Vrhunec evforije / Exit Liquidity): Mali trgovci panično kupujejo zelene sveče daleč stran od povprečne cene dneva (VWMA21), Smart Money pa v njihovo likvidnost zapira svoje longe. Tukaj NE odpiraj novih longov, ampak zakleni dobiček in čakaj na potrditev obrata za Fazo 4."
+        pravila_izhod = "💰 Zapri preostale Longe (75–100 %) | 👀 Prestavi kovanec na opazovalno listo za Fazo 4 Short (čakaj na Stoch K < D na 15m/1H)."
+    elif izbor.startswith("12."):
+        rez = df_delovni[
+            likv &
+            (df_delovni["Od VWMA21 1H %"] >= 5.0) &
+            (df_delovni["Stoch K (15m)"] < df_delovni["Stoch D (15m)"]) &
+            (df_delovni["Stoch K (1H)"] < df_delovni["Stoch D (1H)"]) &
+            (df_delovni["Stoch K (1H)"] >= 65.0) &
+            (df_delovni["Funding %"].fillna(0) >= 0.01)
+        ].sort_values("Od VWMA21 1H %", ascending=False)
+        opis_vstop = "Cena še visoko nad VWMA21 1H (≥ +5 %) + pozitiven Funding (≥ +0.01 %) + obrat Stoch K < D na 15m IN 1H iz zgornjega območja (Stoch K 1H ≥ 65)."
+        zakaj_deluje = "Faza 4 (Short Mean Reversion / Long Flush): Ko zmanjka novih kupcev in je funding pozitiven (preveč poznih longov plačuje obresti), dvojni križ Stoch K < D na 15m in 1H nakaže začetek vračanja proti volumenski sredini (VWMA21 1H / EMA21 1H) in prisilno zapiranje poznih longov."
+        pravila_izhod = "🛑 SL: tik nad vrhom zadnjega 15m/1H stenja + 0.5 ATR | 🎯 TP1: vrnitev na EMA21 (1H) | 🎯 TP2: vrnitev na VWMA21 (1H)."
+
     else:
         rez = df_delovni[
             likv &
