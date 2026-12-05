@@ -1221,10 +1221,12 @@ if modul == "SCREENER":
             df = df[df[col_ord].astype(str).str.contains(ord_vzorec, regex=False, na=False)]
     tv_seti = {
         "Overview": ["CMC Rank", "Market Cap (M $)", "Top Priložnost", "Preboj 1H", "Cena ($)", "Cena 1h %", "Cena 24h %", "Skupni Fut Vol (M $)", "Skupni OI (M $)", "RVOL 1H", "Od VWMA21 1H %"],
+        "🚀 Long Setup": ["Top Priložnost", "Preboj 1H", "Cena ($)", "Squeeze 1H %", "HMA-MAs Stisnjenost 1H %", "VWMA21 Struktura 1H", "Stoch K>D 1H", "Stoch K>D 4H", "OI 4h %", "OI 24h %", "Skupni OI (M $)", "RVOL 1H", "MEXC Funding %"],
+        "🔻 Short Reversion": ["Cena ($)", "Od VWMA21 1H %", "Od EMA21 %", "Cena 1h %", "Cena 24h %", "RSI (15m)", "RSI (1H)", "Stoch K>D 15m", "Stoch K>D 1H", "Stoch K (1H)", "MEXC Funding %", "Bin Funding %", "OI 4h %", "RVOL 1H"],
         "Squeeze & VWMA": ["Top Priložnost", "Preboj 1H", "Cena ($)", "Squeeze 1H %", "Squeeze 4H %", "HMA-MAs Stisnjenost 1H %", "HMA-MAs Stisnjenost 4H %", "Od VWMA21 1H %", "Od VWMA21 4H %", "Od VWMA21 24h (1D) %", "Od VWMA21 168h (1W) %", "VWMA21 Struktura 1H", "VWMA21 Struktura 4H", "VWMA21 Struktura 24h (1D)", "VWMA21 Struktura 168h (1W)"],
         "Performance": ["Cena ($)", "Cena 15m %", "Cena 1h %", "Cena 4h %", "Cena 24h %", "Cena 48h %", "Cena 72h %", "Cena 120h %", "OI 4h %", "OI 24h %", "OI 72h %", "OI 168h %"],
         "Volume & OI": ["Cena ($)", "Skupni OI (M $)", "Bin OI (M $)", "MEXC OI (M $)", "OI 4h %", "OI 24h %", "Skupni Fut Vol (M $)", "Skupni Spot Vol (M $)", "Vol / Mkt Cap %", "RVOL 1H", "RVOL 4H", "RVOL 1D", "Avg Vol 3d (M $)", "Bin Funding %", "MEXC Funding %"],
-        "Oscillators": ["Cena ($)", "Stoch K>D 15m", "Stoch K>D 1H", "Stoch K>D 4H", "Stoch K>D 1D", "RSI (15m)", "RSI (1H)", "RSI MA (1H)", "RSI Status", "RSI (4H)", "RSI Status (4H)", "RSI (1D)", "RSI Status (1D)", "Stoch (15m)", "Stoch (1H)", "Stoch K (1H)", "Stoch D (1H)", "Stoch (4H)", "Stoch (1D)", "Stoch (1W)"],       
+        "Oscillators": ["Cena ($)", "Stoch K>D 15m", "Stoch K>D 1H", "Stoch K>D 4H", "Stoch K>D 1D", "RSI (15m)", "RSI (1H)", "RSI MA (1H)", "RSI Status", "RSI (4H)", "RSI Status (4H)", "RSI (1D)", "RSI Status (1D)", "Stoch (15m)", "Stoch (1H)", "Stoch K (1H)", "Stoch D (1H)", "Stoch (4H)", "Stoch (1D)", "Stoch (1W)"],
         "Trend-Following": ["Cena ($)", "Order 15m", "Order 1H", "Order 4H", "Order 1D", "Od EMA21 %", "1D HMA9 %", "1D HMA21 %", "1D EMA50 %", "1D EMA200 %", "1W HMA9 %", "1W HMA21 %", "1W EMA30 %", "4H H21>VW21&E50"],
         "Custom": []
     }
