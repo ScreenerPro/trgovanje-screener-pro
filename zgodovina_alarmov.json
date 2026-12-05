@@ -1,5 +1,21 @@
 [
   {
+    "Čas": "05.12.2026 15:56:15",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "ALGOUSDT",
+    "Cena ($)": 0.11521,
+    "Premik %": 12.39,
+    "RVOL 1H": 2.45
+  },
+  {
+    "Čas": "05.12.2026 15:56:15",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "STRKUSDT",
+    "Cena ($)": 0.0453,
+    "Premik %": 11.33,
+    "RVOL 1H": 4.5
+  },
+  {
     "Čas": "05.12.2026 13:52:39",
     "Alarm": "Pump +5% & RVOL (Oblak)",
     "Kovanec": "UAIUSDT",
