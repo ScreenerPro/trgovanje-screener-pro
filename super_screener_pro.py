@@ -1028,6 +1028,54 @@ if "df" not in st.session_state and not osvezi_btn and os.path.exists(cache_dat)
         st.session_state["zadnji_cas"] = f"{cas_mod} (iz diska)"
     except Exception:
         pass
+if "df" not in st.session_state and not osvezi_btn and os.path.exists("trzni_posnetek.json"):
+    try:
+        with open("trzni_posnetek.json", "r", encoding="utf-8") as _f:
+            _pos = json.load(_f)
+        _vrstice = []
+        for _it in _pos.get("kovanci", []):
+            _k = _it.get("kovanec", "")
+            _i1 = _it.get("1h") or {}
+            _i4 = _it.get("4h") or {}
+            _vrstice.append({
+                "Kovanec": _k,
+                "Graf": f"https://tradingview.com:{_k}.P",
+                "MEXC Fut": f"https://mexc.com{_k.replace('USDT', '_USDT')}",
+                "MEXC Spot": f"https://mexc.com{_k.replace('USDT', '_USDT')}",
+                "CMC": f"https://coinmarketcap.com{_k.replace('USDT', '').lower()}/",
+                "Tip": "CRYPTO",
+                "Na MEXC Fut": "DA",
+                "Top Priložnost": (30 if _i1.get("preboj") else 0) + (15 if _i1.get("sq_pct", 99) <= 2.5 else 0) + (20 if _i1.get("rvol", 0) >= 2.0 else (12 if _i1.get("rvol", 0) >= 1.4 else 0)) + (15 if _i1.get("trend_gor") else 0) + (10 if _i4.get("trend_gor") else 0) + (5 if _i1.get("stoch_k_nad_d") else 0),
+                "Preboj 1H": "DA" if _i1.get("preboj") else "NE",
+                "Cena ($)": _it.get("cena", 0),
+                "Cena 1h %": _i1.get("chg_pct", 0),
+                "Cena 4h %": _i4.get("chg_pct", 0),
+                "Cena 24h %": _it.get("chg_24h", 0),
+                "Skupni Fut Vol (M $)": round(_it.get("vol_24h", 0) / 1_000_000.0, 2),
+                "Skupni OI (M $)": 0.0,
+                "RVOL 1H": _i1.get("rvol", 0),
+                "RVOL 4H": _i4.get("rvol", 0),
+                "Squeeze 1H %": _i1.get("sq_pct", 99),
+                "Squeeze 4H %": _i4.get("sq_pct", 99),
+                "RSI (1H)": _i1.get("rsi", 50),
+                "RSI MA (1H)": _i1.get("rsi_ma", 50),
+                "RSI Status": "NAD MA" if _i1.get("rsi_nad_ma") else "POD MA",
+                "RSI (4H)": _i4.get("rsi", 50),
+                "RSI Status (4H)": "NAD MA" if _i4.get("rsi_nad_ma") else "POD MA",
+                "Stoch (1H)": "K > D" if _i1.get("stoch_k_nad_d") else "K < D",
+                "Stoch K (1H)": _i1.get("stoch_k", 50),
+                "Stoch D (1H)": _i1.get("stoch_d", 50),
+                "Stoch K>D 1H": "✅ K>D" if _i1.get("stoch_k_nad_d") else "🔻 K<D",
+                "Stoch (4H)": "K > D" if _i4.get("stoch_k_nad_d") else "K < D",
+                "Stoch K>D 4H": "✅ K>D" if _i4.get("stoch_k_nad_d") else "🔻 K<D",
+                "Order 1H": "P > H21 > E21 > E50" if _i1.get("trend_gor") else "P < H21",
+                "Order 4H": "P > H21 > E21 > E50" if _i4.get("trend_gor") else "P < H21",
+            })
+        if _vrstice:
+            st.session_state["df"] = pd.DataFrame(_vrstice)
+            st.session_state["zadnji_cas"] = f"{_pos.get('posodobljeno', '')} (⚡ Hitri Oblak Top 100 — klikni Osveži za vseh ~884)"
+    except Exception:
+        pass
 
 if "df" not in st.session_state or osvezi_btn:
     status_box = st.empty()
@@ -1428,7 +1476,23 @@ if modul == "SCREENER":
     if "Top Priložnost" in df_prikaz.columns:
         df_prikaz["Top Priložnost"] = df_prikaz["Top Priložnost"].apply(formatiraj_top_grafiko)
 
-    st.caption(f"Prikazanih instrumentov: **{len(df_prikaz)}**")
+    cap_l, cap_r = st.columns([2.5, 1.5])
+    with cap_r:
+        omejitev_vrstic = st.radio(
+            "Število vrstic:",
+            ["Top 100", "Top 250", "Vsi"],
+            index=0 if len(df_prikaz) > 150 else 2,
+            horizontal=True,
+            label_visibility="collapsed",
+            help="Top 100 omogoča bliskovito delovanje na telefonu in tablici; izberi 'Vsi' za celoten seznam."
+        )
+    if omejitev_vrstic == "Top 100":
+        df_prikaz = df_prikaz.head(100)
+    elif omejitev_vrstic == "Top 250":
+        df_prikaz = df_prikaz.head(250)
+    with cap_l:
+        st.caption(f"Prikazanih instrumentov: **{len(df_prikaz)}** (od skupno {len(df)})")
+
     with st.expander("ℹ️ Razlaga formul: Kako se izračunajo Top Priložnost (0–100), Preboj 1H in Zgodnji zagon", expanded=False):
         st.markdown("""
 * **🏆 Top Priložnost (0–100 točk)** – sestavljena ocena tehničnega momenta in trenda:
