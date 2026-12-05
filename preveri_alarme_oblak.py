@@ -15,6 +15,15 @@ DATOTEKA_POSNETEK = "trzni_posnetek.json"
 TV_LAYOUT_ID = "vdOKtUbh"
 
 
+def tv_link(simbol_usdt):
+    return f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{simbol_usdt}.P"
+
+
+def mexc_link(simbol_usdt):
+    par_podcrtaj = simbol_usdt.replace("USDT", "_USDT")
+    return f"https://mexc.com{par_podcrtaj}"
+
+
 def nalozi_json(pot, privzeto):
     if os.path.exists(pot):
         try:
@@ -93,6 +102,23 @@ def izracunaj_indikatorje_tf(ohlcv):
     }
 
 
+def pridobi_fear_and_greed():
+    urls = [
+        "https://alternative.me",
+        "https://alternative.me"
+    ]
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                raw = json.loads(r.read().decode("utf-8"))
+                fg_data = raw["data"][0]
+                return f"{fg_data['value']}/100 ({fg_data['value_classification']})"
+        except Exception:
+            continue
+    return "API zacasno nedosegljiv"
+
+
 def poslji_gmail_webhook(webhook_url, prejemnik, zadeva, sporocilo):
     if not webhook_url or not prejemnik:
         print("Manjka GMAIL_WEBHOOK_URL ali GMAIL_TO v GitHub Secrets!")
@@ -107,9 +133,7 @@ def poslji_gmail_webhook(webhook_url, prejemnik, zadeva, sporocilo):
     except Exception as e:
         print("Napaka Gmail webhook:", e)
         return False
-
-
-def sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo_dt):
+        def sestavi_in_poslji_jutranje_porocilo(tickers, posnetek_seznam, webhook_url, gmail_to, zdaj_slo_dt):
     danes_str = zdaj_slo_dt.strftime("%Y-%m-%d")
     zadnji_datum = ""
     if os.path.exists(DATOTEKA_POROCILO_STANJE):
@@ -119,24 +143,19 @@ def sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo
         except Exception:
             pass
 
-    if zdaj_slo_dt.hour != 7 or zadnji_datum == danes_str:
+    if (zdaj_slo_dt.hour, zdaj_slo_dt.minute) < (5, 30) or zadnji_datum == danes_str:
         return
 
-    fg_txt = "Ni podatka"
-    try:
-        with urllib.request.urlopen("https://alternative.me", timeout=10) as r:
-            fg_data = json.loads(r.read().decode("utf-8"))["data"][0]
-            fg_txt = f"{fg_data['value']}/100 ({fg_data['value_classification']})"
-    except Exception:
-        pass
+    fg_txt = pridobi_fear_and_greed()
 
     glavni = []
     for k in ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "BNB/USDT:USDT", "XRP/USDT:USDT"]:
         t = tickers.get(k)
         if t:
+            s_clean = k.replace("/USDT:USDT", "USDT")
             c = float(t.get("last") or 0)
             pct = float(t.get("percentage") or 0)
-            glavni.append(f"  * {k.replace('/USDT:USDT', '')}: ${c:,.2f} ({pct:+.2f}% 24h)")
+            glavni.append(f"  * {k.replace('/USDT:USDT', '')}: ${c:,.2f} ({pct:+.2f}% 24h) | TV: {tv_link(s_clean)}")
 
     kripto_trgi = []
     for sim, t in tickers.items():
@@ -148,19 +167,62 @@ def sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo
     top_rast = sorted(kripto_trgi, key=lambda x: x[2], reverse=True)[:5]
     top_padec = sorted(kripto_trgi, key=lambda x: x[2])[:5]
 
+    preboji_1h = [x for x in posnetek_seznam if x["1h"]["preboj"] or (x["1h"]["sq_pct"] <= 1.8 and x["1h"]["trend_gor"])][:6]
+    preboji_4h = [x for x in posnetek_seznam if x["4h"] and (x["4h"]["preboj"] or (x["4h"]["sq_pct"] <= 2.2 and x["4h"]["trend_gor"]))][:6]
+    visok_rvol = sorted([x for x in posnetek_seznam if x["1h"]["rvol"] >= 2.5], key=lambda x: x["1h"]["rvol"], reverse=True)[:6]
+    odboji_dno = sorted(
+        [x for x in posnetek_seznam if x["1h"]["rsi"] <= 35 and x["1h"]["stoch_k_nad_d"]],
+        key=lambda x: x["1h"]["rsi"]
+    )[:6]
+
     vrstice = [
-        f"JUTRANJE KRIPTO POROCILO ({zdaj_slo_dt.strftime('%d.%m.%Y ob %H:%M')})",
-        f"Fear & Greed Indeks: {fg_txt}\n",
+        f"============================================================",
+        f"JUTRANJE KRIPTO POROCILO - SUPER SCREENER PRO",
+        f"Datum in ura: {zdaj_slo_dt.strftime('%d.%m.%Y ob %H:%M')} (Ljubljana)",
+        f"Fear & Greed Indeks: {fg_txt}",
+        f"============================================================\n",
         "1. GLAVNI KRIPTO TRGI (24h):",
         *glavni,
         "\n2. TOP 5 RASTI NA MEXC FUTURES (Volumen > 5M $):"
     ]
     for s, c, p, v in top_rast:
-        vrstice.append(f"  + {s}: ${c} ({p:+.2f}%) | Vol: {v/1e6:.1f}M $ | TV: https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{s}.P")
+        vrstice.append(f"  + {s}: ${c} ({p:+.2f}%) | Vol: {v/1e6:.1f}M $ | TV: {tv_link(s)}")
 
     vrstice.append("\n3. TOP 5 PADCEV NA MEXC FUTURES (Volumen > 5M $):")
     for s, c, p, v in top_padec:
-        vrstice.append(f"  - {s}: ${c} ({p:+.2f}%) | Vol: {v/1e6:.1f}M $ | TV: https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{s}.P")
+        vrstice.append(f"  - {s}: ${c} ({p:+.2f}%) | Vol: {v/1e6:.1f}M $ | TV: {tv_link(s)}")
+
+    vrstice.append("\n4. STISNJENOST & PREBOJI (1H HMA-EMA Squeeze <= 1.8% + Trend Gor):")
+    if preboji_1h:
+        for x in preboji_1h:
+            i1 = x["1h"]
+            vrstice.append(f"  * {x['kovanec']}: ${x['cena']} | Sq 1H: {i1['sq_pct']}% | RVOL: {i1['rvol']}x | RSI: {i1['rsi']} | TV: {tv_link(x['kovanec'])}")
+    else:
+        vrstice.append("  (Trenutno ni 1H prebojev iz ozke stisnjenosti)")
+
+    vrstice.append("\n5. SIRSI TREND & STISNJENOST (4H Squeeze <= 2.2% + Trend Gor):")
+    if preboji_4h:
+        for x in preboji_4h:
+            i4 = x["4h"]
+            vrstice.append(f"  * {x['kovanec']}: ${x['cena']} | Sq 4H: {i4['sq_pct']}% | RVOL 4H: {i4['rvol']}x | RSI 4H: {i4['rsi']} | TV: {tv_link(x['kovanec'])}")
+    else:
+        vrstice.append("  (Trenutno ni 4H stisnjenosti v trendu navzgor)")
+
+    vrstice.append("\n6. NENADNI SKOKI VOLUMNA (1H RVOL >= 2.5x):")
+    if visok_rvol:
+        for x in visok_rvol:
+            i1 = x["1h"]
+            vrstice.append(f"  * {x['kovanec']}: ${x['cena']} ({i1['chg_pct']:+.2f}% 1H) | RVOL: {i1['rvol']}x | Vol 24h: {x['vol_24h']/1e6:.1f}M $ | TV: {tv_link(x['kovanec'])}")
+    else:
+        vrstice.append("  (Trenutno ni ekstremnih 1H RVOL skokov)")
+
+    vrstice.append("\n7. PREPRODAJA & STOCH K > D OBRAT NA DNU (1H RSI <= 35 + Stoch K > D):")
+    if odboji_dno:
+        for x in odboji_dno:
+            i1 = x["1h"]
+            vrstice.append(f"  * {x['kovanec']}: ${x['cena']} | RSI 1H: {i1['rsi']} | Stoch K/D: {i1['stoch_k']}/{i1['stoch_d']} | TV: {tv_link(x['kovanec'])}")
+    else:
+        vrstice.append("  (Trenutno ni kovancev z RSI <= 35 in Stoch K > D)")
 
     if poslji_gmail_webhook(webhook_url, gmail_to, f"Dnevno Kripto Porocilo ({zdaj_slo_dt.strftime('%d.%m.%Y')})", "\n".join(vrstice)):
         with open(DATOTEKA_POROCILO_STANJE, "w", encoding="utf-8") as f:
@@ -199,38 +261,30 @@ def main():
     ex = ccxt.mexc({"options": {"defaultType": "swap"}})
     tickers = ex.fetch_tickers()
 
-    sestavi_in_poslji_jutranje_porocilo(tickers, webhook_url, gmail_to, zdaj_slo_dt)
-
     kandidati = []
     for sim, t in tickers.items():
         if sim.endswith("/USDT:USDT") and not je_delnica_ali_index(sim):
             vol = float(t.get("quoteVolume") or 0)
             if vol >= 2_000_000:
-                kandidati.append((sim, vol, t))
-    kandidati.sort(key=lambda x: x[1], reverse=True)
-    top_kandidati = kandidati[:150]
+                kandidati.append((sim, t, vol))
+
+    kandidati.sort(key=lambda x: x[2], reverse=True)
+    top_kandidati = kandidati[:100]
 
     posnetek_seznam = []
     with ThreadPoolExecutor(max_workers=10) as pool:
-        bodoci = {pool.submit(obdelaj_par, sim, t): sim for sim, _, t in top_kandidati}
-        for b in as_completed(bodoci):
-            rez = b.result()
+        futures = [pool.submit(obdelaj_par, sim, t) for sim, t, _ in top_kandidati]
+        for fut in as_completed(futures):
+            rez = fut.result()
             if rez:
                 posnetek_seznam.append(rez)
 
     posnetek_seznam.sort(key=lambda x: x["vol_24h"], reverse=True)
-    shrani_json(DATOTEKA_POSNETEK, {"cas": zdaj_slo, "stevilo": len(posnetek_seznam), "podatki": posnetek_seznam}, kompakten=True)
-    print(f"Shranjen oblacni posnetek za {len(posnetek_seznam)} kriptovalut.")
+    shrani_json(DATOTEKA_POSNETEK, {"posodobljeno": zdaj_slo, "kovanci": posnetek_seznam}, kompakten=True)
 
-    alarmi = nalozi_json(DATOTEKA_ALARMI, [
-        {"ime": "Pump +5% & RVOL", "aktiven": True, "min_cena_pct": 5.0, "min_rvol": 1.5, "samo_preboj": False, "stoch_k_nad_d": True, "rsi_nad_ma": True},
-        {"ime": "Squeeze Preboj 1H", "aktiven": True, "min_cena_pct": 1.0, "min_rvol": 1.2, "samo_preboj": True, "stoch_k_nad_d": False, "rsi_nad_ma": True}
-    ])
-    aktivni_alarmi = [a for a in alarmi if a.get("aktiven", True)]
-    if not aktivni_alarmi:
-        print("Ni aktivnih alarmov.")
-        return
+    sestavi_in_poslji_jutranje_porocilo(tickers, posnetek_seznam, webhook_url, gmail_to, zdaj_slo_dt)
 
+    aktivni_alarmi = nalozi_json(DATOTEKA_ALARMI, [])
     zgodovina = nalozi_json(DATOTEKA_ZGODOVINA, [])
     zadetki = []
 
@@ -257,8 +311,8 @@ def main():
             if nedavno:
                 continue
 
-            tv_url = f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{kovanec}.P"
-            mexc_url = f"https://mexc.com{kovanec.replace('USDT', '_USDT')}"
+            tv_url = tv_link(kovanec)
+            mexc_url = mexc_link(kovanec)
             zapis = {
                 "Čas": zdaj_slo,
                 "Alarm": f"{al.get('ime')} (Oblak)",
@@ -292,3 +346,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
