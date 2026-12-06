@@ -1,5 +1,45 @@
 [
   {
+    "Čas": "06.12.2026 15:43:39",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "POWERUSDT",
+    "Cena ($)": 0.09095,
+    "Premik %": 7.39,
+    "RVOL 1H": 1.71
+  },
+  {
+    "Čas": "06.12.2026 15:43:39",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "KORUUSDT",
+    "Cena ($)": 7.828,
+    "Premik %": 3.63,
+    "RVOL 1H": 1.29
+  },
+  {
+    "Čas": "06.12.2026 15:43:39",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "EWYUSDT",
+    "Cena ($)": 149.76,
+    "Premik %": 1.25,
+    "RVOL 1H": 1.66
+  },
+  {
+    "Čas": "06.12.2026 15:43:39",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "NEARUSDT",
+    "Cena ($)": 2.957,
+    "Premik %": 1.41,
+    "RVOL 1H": 1.21
+  },
+  {
+    "Čas": "06.12.2026 15:43:39",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "NVIDIAUSDT",
+    "Cena ($)": 142.65,
+    "Premik %": 5.31,
+    "RVOL 1H": 6.73
+  },
+  {
     "Čas": "06.12.2026 14:49:25",
     "Alarm": "Squeeze Preboj 1H (Oblak)",
     "Kovanec": "SOXSUSDT",
