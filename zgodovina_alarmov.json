@@ -1,5 +1,21 @@
 [
   {
+    "Čas": "06.12.2026 16:30:05",
+    "Alarm": "Squeeze Preboj 1H (Oblak)",
+    "Kovanec": "TRUMPOFFICIALUSDT",
+    "Cena ($)": 0.769,
+    "Premik %": 1.18,
+    "RVOL 1H": 2.18
+  },
+  {
+    "Čas": "06.12.2026 16:30:05",
+    "Alarm": "Pump +5% & RVOL (Oblak)",
+    "Kovanec": "POWERUSDT",
+    "Cena ($)": 0.10631,
+    "Premik %": 11.37,
+    "RVOL 1H": 2.99
+  },
+  {
     "Čas": "06.12.2026 15:43:39",
     "Alarm": "Pump +5% & RVOL (Oblak)",
     "Kovanec": "POWERUSDT",
