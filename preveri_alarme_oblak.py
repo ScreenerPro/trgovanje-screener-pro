@@ -133,7 +133,7 @@ def poslji_gmail_webhook(webhook_url, prejemnik, zadeva, sporocilo):
     except Exception as e:
         print("Napaka Gmail webhook:", e)
         return False
-    def sestavi_in_poslji_jutranje_porocilo(tickers, posnetek_seznam, webhook_url, gmail_to, zdaj_slo_dt):
+def sestavi_in_poslji_jutranje_porocilo(tickers, posnetek_seznam, webhook_url, gmail_to, zdaj_slo_dt):
     danes_str = zdaj_slo_dt.strftime("%Y-%m-%d")
     zadnji_datum = ""
     if os.path.exists(DATOTEKA_POROCILO_STANJE):
