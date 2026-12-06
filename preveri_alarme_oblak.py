@@ -14,7 +14,6 @@ DATOTEKA_POROCILO_STANJE = "zadnje_jutranje_porocilo.txt"
 DATOTEKA_POSNETEK = "trzni_posnetek.json"
 TV_LAYOUT_ID = "vdOKtUbh"
 
-
 def tv_link(simbol_usdt):
     return f"https://tradingview.com{TV_LAYOUT_ID}/?symbol=MEXC:{simbol_usdt}.P"
 
@@ -22,7 +21,6 @@ def tv_link(simbol_usdt):
 def mexc_link(simbol_usdt):
     par_podcrtaj = simbol_usdt.replace("USDT", "_USDT")
     return f"https://mexc.com{par_podcrtaj}"
-
 
 def nalozi_json(pot, privzeto):
     if os.path.exists(pot):
